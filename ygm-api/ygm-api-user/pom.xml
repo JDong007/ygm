@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <parent>
+        <groupId>com.ygm</groupId>
+        <artifactId>ygm-api</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.ygm</groupId>
+    <artifactId>ygm-api-user</artifactId>
+
+    <description>
+        ygm-api-user ygm用户接口模块
+    </description>
+
+    <dependencies>
+
+        <!-- ygm Common Core-->
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-excel</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

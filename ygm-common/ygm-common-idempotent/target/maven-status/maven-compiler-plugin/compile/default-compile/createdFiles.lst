@@ -1,0 +1,5 @@
+org/dromara/common/idempotent/config/IdempotentAutoConfiguration.class
+org/dromara/common/idempotent/aspectj/RepeatSubmitAspect.class
+org/dromara/common/idempotent/config/IdempotentAutoConfiguration__Javadoc.json
+org/dromara/common/idempotent/annotation/RepeatSubmit.class
+org/dromara/common/idempotent/aspectj/RepeatSubmitAspect__Javadoc.json

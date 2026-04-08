@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ygm</groupId>
+    <artifactId>ygm-common</artifactId>
+    <version>2.6.0</version>
+  </parent>
+  <groupId>com.ygm</groupId>
+  <artifactId>ygm-common-logstash</artifactId>
+  <version>2.6.0</version>
+  <description>ygm-common-logstash logstash日志推送模块</description>
+  <dependencies>
+    <dependency>
+      <groupId>net.logstash.logback</groupId>
+      <artifactId>logstash-logback-encoder</artifactId>
+    </dependency>
+  </dependencies>
+</project>

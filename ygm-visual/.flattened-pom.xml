@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ygm</groupId>
+    <artifactId>ygm</artifactId>
+    <version>2.6.0</version>
+  </parent>
+  <groupId>com.ygm</groupId>
+  <artifactId>ygm-visual</artifactId>
+  <version>2.6.0</version>
+  <packaging>pom</packaging>
+  <description>ygm-visual图形化管理模块</description>
+  <modules>
+    <module>ygm-monitor</module>
+    <module>ygm-seata-server</module>
+    <module>ygm-nacos</module>
+    <module>ygm-snailjob-server</module>
+  </modules>
+</project>

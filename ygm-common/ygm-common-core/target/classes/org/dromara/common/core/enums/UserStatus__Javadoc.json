@@ -1,0 +1,1 @@
+{"doc":" 用户状态\n\n @author ygm\n","fields":[],"enumConstants":[{"name":"WAIT_AUTH","doc":" 待认证\n"},{"name":"OK","doc":" 正常\n"},{"name":"DISABLE","doc":" 冻结\n"},{"name":"DELETED","doc":" 注销\n"}],"methods":[],"constructors":[]}

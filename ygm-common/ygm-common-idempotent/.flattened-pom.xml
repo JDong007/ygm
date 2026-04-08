@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ygm</groupId>
+    <artifactId>ygm-common</artifactId>
+    <version>2.6.0</version>
+  </parent>
+  <groupId>com.ygm</groupId>
+  <artifactId>ygm-common-idempotent</artifactId>
+  <version>2.6.0</version>
+  <description>ygm-common-idempotent 幂等功能</description>
+  <dependencies>
+    <dependency>
+      <groupId>com.ygm</groupId>
+      <artifactId>ygm-common-json</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.ygm</groupId>
+      <artifactId>ygm-common-redis</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.hutool</groupId>
+      <artifactId>hutool-crypto</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.dev33</groupId>
+      <artifactId>sa-token-core</artifactId>
+    </dependency>
+  </dependencies>
+</project>

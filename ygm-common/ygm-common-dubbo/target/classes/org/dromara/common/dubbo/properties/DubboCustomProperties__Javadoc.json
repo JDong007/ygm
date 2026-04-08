@@ -1,0 +1,1 @@
+{"doc":" 自定义配置\n\n @author Lion Li\n","fields":[{"name":"requestLog","doc":" 是否开启请求日志记录\n"},{"name":"logLevel","doc":" 日志级别\n"}],"enumConstants":[],"methods":[],"constructors":[]}

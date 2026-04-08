@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.ygm</groupId>
+        <artifactId>ygm</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>ygm-common-bom</module>
+        <module>ygm-common-alibaba-bom</module>
+        <module>ygm-common-log</module>
+        <module>ygm-common-service-impl</module>
+        <module>ygm-common-excel</module>
+        <module>ygm-common-core</module>
+        <module>ygm-common-redis</module>
+        <module>ygm-common-doc</module>
+        <module>ygm-common-security</module>
+        <module>ygm-common-satoken</module>
+        <module>ygm-common-web</module>
+        <module>ygm-common-mybatis</module>
+        <module>ygm-common-job</module>
+        <module>ygm-common-dubbo</module>
+        <module>ygm-common-seata</module>
+        <module>ygm-common-loadbalancer</module>
+        <module>ygm-common-oss</module>
+        <module>ygm-common-ratelimiter</module>
+        <module>ygm-common-idempotent</module>
+        <module>ygm-common-mail</module>
+        <module>ygm-common-sms</module>
+        <module>ygm-common-logstash</module>
+        <module>ygm-common-elasticsearch</module>
+        <module>ygm-common-skylog</module>
+        <module>ygm-common-prometheus</module>
+        <module>ygm-common-translation</module>
+        <module>ygm-common-sensitive</module>
+        <module>ygm-common-json</module>
+        <module>ygm-common-encrypt</module>
+        <module>ygm-common-tenant</module>
+        <module>ygm-common-websocket</module>
+        <module>ygm-common-social</module>
+        <module>ygm-common-nacos</module>
+        <module>ygm-common-bus</module>
+        <module>ygm-common-sse</module>
+    </modules>
+
+    <artifactId>ygm-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        ygm-common通用模块
+    </description>
+
+</project>

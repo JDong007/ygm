@@ -1,0 +1,16 @@
+org/dromara/resource/api/RemoteMessageServiceStub.class
+org/dromara/resource/api/RemoteMessageService.class
+org/dromara/resource/api/RemoteSmsService__Javadoc.json
+org/dromara/resource/api/RemoteSmsService.class
+org/dromara/resource/api/RemoteFileService__Javadoc.json
+org/dromara/resource/api/RemoteMailService__Javadoc.json
+org/dromara/resource/api/domain/RemoteFile__Javadoc.json
+org/dromara/resource/api/domain/RemoteSms__Javadoc.json
+org/dromara/resource/api/RemoteFileServiceMock__Javadoc.json
+org/dromara/resource/api/domain/RemoteFile.class
+org/dromara/resource/api/RemoteMessageServiceStub__Javadoc.json
+org/dromara/resource/api/RemoteMessageService__Javadoc.json
+org/dromara/resource/api/RemoteFileService.class
+org/dromara/resource/api/RemoteMailService.class
+org/dromara/resource/api/RemoteFileServiceMock.class
+org/dromara/resource/api/domain/RemoteSms.class

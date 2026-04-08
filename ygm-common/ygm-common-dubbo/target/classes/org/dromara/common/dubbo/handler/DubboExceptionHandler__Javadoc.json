@@ -1,0 +1,1 @@
+{"doc":" Dubbo异常处理器\n\n @author Lion Li\n","fields":[],"enumConstants":[],"methods":[{"name":"handleDubboException","paramTypes":["org.apache.dubbo.rpc.RpcException"],"doc":" 主键或UNIQUE索引，数据重复异常\n"}],"constructors":[]}

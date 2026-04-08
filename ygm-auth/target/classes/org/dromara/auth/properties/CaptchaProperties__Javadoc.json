@@ -1,0 +1,1 @@
+{"doc":" 验证码配置\n\n @author ygm\n","fields":[{"name":"type","doc":" 验证码类型\n"},{"name":"numberLength","doc":" 数字验证码位数\n"},{"name":"charLength","doc":" 字符验证码长度\n"},{"name":"enabled","doc":" 验证码开关\n"}],"enumConstants":[],"methods":[],"constructors":[]}

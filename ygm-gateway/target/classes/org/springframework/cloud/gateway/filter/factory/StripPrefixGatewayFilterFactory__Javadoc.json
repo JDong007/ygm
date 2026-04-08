@@ -1,0 +1,1 @@
+{"doc":" This filter removes the first part of the path, known as the prefix, from the request\n before sending it downstream.\n\n @author Ryan Baxter\n","fields":[{"name":"PARTS_KEY","doc":" Parts key.\n"}],"enumConstants":[],"methods":[],"constructors":[]}

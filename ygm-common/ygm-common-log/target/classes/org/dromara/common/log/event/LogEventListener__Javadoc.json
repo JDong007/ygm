@@ -1,0 +1,1 @@
+{"doc":" 异步调用日志服务\n\n @author ygm\n","fields":[],"enumConstants":[],"methods":[{"name":"saveLog","paramTypes":["org.dromara.common.log.event.OperLogEvent"],"doc":" 保存系统日志记录\n"},{"name":"saveLogininfor","paramTypes":["org.dromara.common.log.event.LogininforEvent"],"doc":" 保存系统访问记录\n"}],"constructors":[]}

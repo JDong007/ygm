@@ -1,0 +1,13 @@
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/me/zhyd/oauth/request/AbstractAuthWeChatEnterpriseRequest.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/maxkey/AuthMaxKeySource.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/utils/SocialUtils.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/config/properties/SocialLoginConfigProperties.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/gitea/AuthGiteaSource.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/gitea/AuthGiteaRequest.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/config/SocialAutoConfiguration.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/config/properties/SocialProperties.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/maxkey/AuthMaxKeyRequest.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/me/zhyd/oauth/request/AuthDingTalkV2Request.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/utils/AuthRedisStateCache.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/topiam/AuthTopIamRequest.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-social/src/main/java/org/dromara/common/social/topiam/AuthTopIamSource.java
