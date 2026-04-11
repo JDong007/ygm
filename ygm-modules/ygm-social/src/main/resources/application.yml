@@ -1,0 +1,31 @@
+server:
+  port: 9214
+
+spring:
+  application:
+    name: ygm-social
+  profiles:
+    active: @profiles.active@
+
+mybatis-plus:
+  mapperPackage: org.dromara.**.mapper,com.ygm.**.mapper
+  typeAliasesPackage: org.dromara.**.domain,com.ygm.**.domain
+
+---
+spring:
+  cloud:
+    nacos:
+      server-addr: @nacos.server@
+      username: @nacos.username@
+      password: @nacos.password@
+      discovery:
+        group: @nacos.discovery.group@
+        namespace: ${spring.profiles.active}
+      config:
+        group: @nacos.config.group@
+        namespace: ${spring.profiles.active}
+  config:
+    import:
+      - optional:nacos:application-common.yml
+      - optional:nacos:datasource.yml
+      - optional:nacos:${spring.application.name}.yml

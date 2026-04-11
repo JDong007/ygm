@@ -1,0 +1,19 @@
+# Nacos: Data ID = ygm-mjs.yml（约个喵 · 喵洁士服务）
+# 依赖 datasource.yml 中的 cat-care 连接串占位符
+
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}
+
+# Dubbo 注册中心等与全局 application-common.yml 保持一致；此处仅占位说明
+# dubbo:
+#   application:
+#     name: ${spring.application.name}

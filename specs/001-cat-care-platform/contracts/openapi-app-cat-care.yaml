@@ -1,0 +1,243 @@
+openapi: 3.0.3
+info:
+  title: 约个喵 C 端应用 API 契约
+  description: |
+    与网关 StripPrefix 后各服务路径一致（不含网关 global-prefix）。
+    实现以仓库代码为准；本文件用于契约测试与联调对齐。
+  version: "1.0.0"
+
+tags:
+  - name: order
+  - name: user
+  - name: mjs
+  - name: social
+  - name: ai
+
+paths:
+  /orders:
+    post:
+      tags: [order]
+      summary: 创建订单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/YgmOrderCreateRequest"
+      responses:
+        "200":
+          description: 成功，data 为订单主键
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RLong"
+  /orders/{id}:
+    get:
+      tags: [order]
+      summary: 订单详情
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RYgmOrder"
+
+  /cat-profiles:
+    get:
+      tags: [user]
+      summary: 当前用户猫咪档案列表
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoidOrList"
+
+  /user-addresses:
+    get:
+      tags: [user]
+      summary: 当前用户服务地址列表（下单选点）
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoidOrList"
+
+  /cleaner-levels/thresholds:
+    get:
+      tags: [mjs]
+      summary: 喵洁士等级阈值 JSON
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RString"
+
+  /moments/feed:
+    get:
+      tags: [social]
+      summary: 动态时间线
+      parameters:
+        - name: pageNum
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RPageMoment"
+
+  /cat-score/score:
+    post:
+      tags: [ai]
+      summary: AI 猫咪评分
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/YgmScoreRequest"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RYgmAiScore"
+
+components:
+  schemas:
+    RLong:
+      type: object
+      required: [code, msg, data]
+      properties:
+        code:
+          type: integer
+          example: 200
+        msg:
+          type: string
+        data:
+          type: integer
+          format: int64
+          nullable: true
+
+    RString:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: string
+
+    RVoidOrList:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: array
+          items:
+            type: object
+
+    RYgmOrder:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          nullable: true
+
+    RPageMoment:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+
+    RYgmAiScore:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          nullable: true
+
+    YgmOrderCreateRequest:
+      type: object
+      required:
+        - orderType
+        - addressId
+        - serviceStartTime
+        - serviceEndTime
+        - originalPrice
+        - payAmount
+      properties:
+        orderType:
+          type: integer
+        addressId:
+          type: integer
+          format: int64
+        catInfo:
+          type: string
+        serviceStartTime:
+          type: string
+          format: date-time
+        serviceEndTime:
+          type: string
+          format: date-time
+        serviceDays:
+          type: integer
+        specialRequirements:
+          type: string
+        originalPrice:
+          type: number
+        discountAmount:
+          type: number
+        payAmount:
+          type: number
+
+    YgmScoreRequest:
+      type: object
+      required: [photoUrl]
+      properties:
+        photoUrl:
+          type: string
+          format: uri
+        catId:
+          type: integer
+          format: int64
+          nullable: true

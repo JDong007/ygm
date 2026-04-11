@@ -1,0 +1,14 @@
+# Nacos: Data ID = ygm-order.yml（约个喵 · 订单服务）
+# 依赖 datasource.yml 中的 cat-care 连接串占位符
+
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}

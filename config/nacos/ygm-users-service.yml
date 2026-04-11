@@ -1,0 +1,17 @@
+# Nacos: Data ID = ygm-users-service.yml（与 script/config/nacos 副本一致）
+
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}
+
+ygm:
+  sensitive:
+    aes-key: ${YGM_SENSITIVE_AES_KEY:}

@@ -83,3 +83,66 @@ spring:
                 - Path=/test-mq/**
               filters:
                 - StripPrefix=1
+            # 约个喵 · 喵洁士服务
+            - id: ygm-mjs
+              uri: lb://ygm-mjs
+              predicates:
+                - Path=/mjs/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 订单服务
+            - id: ygm-order
+              uri: lb://ygm-order
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 喵友圈服务
+            - id: ygm-social
+              uri: lb://ygm-social
+              predicates:
+                - Path=/social/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · AI 服务
+            - id: ygm-ai
+              uri: lb://ygm-ai
+              predicates:
+                - Path=/ai/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 用户扩展（ygm-users-service）
+            - id: ygm-users-cat-care
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/cat-profiles/**,/user-addresses/**
+            - id: ygm-mjs-v1
+              uri: lb://ygm-mjs
+              predicates:
+                - Path=/api/v1/mjs/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-order-v1
+              uri: lb://ygm-order
+              predicates:
+                - Path=/api/v1/order/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-social-v1
+              uri: lb://ygm-social
+              predicates:
+                - Path=/api/v1/social/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-ai-v1
+              uri: lb://ygm-ai
+              predicates:
+                - Path=/api/v1/ai/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-user-v1
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/api/v1/user/**
+              filters:
+                - StripPrefix=3

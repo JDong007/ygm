@@ -1,0 +1,149 @@
+# 安全配置
+security:
+  # 不校验白名单
+  ignore:
+    whites:
+      - /auth/code
+      - /auth/logout
+      - /auth/login
+      - /auth/binding/*
+      - /auth/register
+      - /auth/tenant/list
+      - /resource/sms/code
+      - /resource/sse/close
+      - /*/v3/api-docs
+      - /*/error
+      - /csrf
+      - /warm-flow-ui/**
+
+spring:
+  cloud:
+    # 网关配置
+    gateway:
+      # 打印请求日志(自定义)
+      requestLog: true
+      server:
+        webflux:
+          discovery:
+            locator:
+              lowerCaseServiceId: true
+              enabled: true
+          routes:
+            # 认证中心
+            - id: ygm-auth
+              uri: lb://ygm-auth
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+            # 代码生成
+            - id: ygm-gen
+              uri: lb://ygm-gen
+              predicates:
+                - Path=/tool/**
+              filters:
+                - StripPrefix=1
+            # 系统模块
+            - id: ygm-system
+              uri: lb://ygm-system
+              predicates:
+                - Path=/system/**,/monitor/**
+              filters:
+                - StripPrefix=1
+            # 资源服务
+            - id: ygm-resource
+              uri: lb://ygm-resource
+              predicates:
+                - Path=/resource/**
+              filters:
+                - StripPrefix=1
+            # workflow服务
+            - id: ygm-workflow
+              uri: lb://ygm-workflow
+              predicates:
+                - Path=/workflow/**
+              filters:
+                - StripPrefix=1
+            # warm-flow服务
+            - id: warm-flow
+              uri: lb://ygm-workflow
+              predicates:
+                - Path=/warm-flow-ui/**,/warm-flow/**
+            # 演示服务
+            - id: ygm-demo
+              uri: lb://ygm-demo
+              predicates:
+                - Path=/demo/**
+              filters:
+                - StripPrefix=1
+            # MQ演示服务
+            - id: ygm-test-mq
+              uri: lb://ygm-test-mq
+              predicates:
+                - Path=/test-mq/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 喵洁士服务
+            - id: ygm-mjs
+              uri: lb://ygm-mjs
+              predicates:
+                - Path=/mjs/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 订单服务
+            - id: ygm-order
+              uri: lb://ygm-order
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 喵友圈服务
+            - id: ygm-social
+              uri: lb://ygm-social
+              predicates:
+                - Path=/social/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · AI 服务
+            - id: ygm-ai
+              uri: lb://ygm-ai
+              predicates:
+                - Path=/ai/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 用户扩展（注册名 ygm-users-service；路径与 Controller 一致，无需 StripPrefix）
+            - id: ygm-users-cat-care
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/cat-profiles/**,/user-addresses/**
+            # 约个喵 · API v1（与上列路径并存；StripPrefix=3 去掉 api、v1、服务名）
+            - id: ygm-mjs-v1
+              uri: lb://ygm-mjs
+              predicates:
+                - Path=/api/v1/mjs/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-order-v1
+              uri: lb://ygm-order
+              predicates:
+                - Path=/api/v1/order/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-social-v1
+              uri: lb://ygm-social
+              predicates:
+                - Path=/api/v1/social/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-ai-v1
+              uri: lb://ygm-ai
+              predicates:
+                - Path=/api/v1/ai/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-user-v1
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/api/v1/user/**
+              filters:
+                - StripPrefix=3

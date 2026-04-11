@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.ygm</groupId>
+        <artifactId>ygm-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>ygm-social</artifactId>
+    <description>约个喵 · 喵友圈（社交）服务</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-nacos</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-log</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-service-impl</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-doc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-dubbo</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-seata</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-tenant</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-cat-care-contract-tools</artifactId>
+            <version>${revision}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

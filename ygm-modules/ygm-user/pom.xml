@@ -100,6 +100,17 @@
             <artifactId>ygm-api-resource</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-cat-care-contract-tools</artifactId>
+            <version>${revision}</version>
+            <scope>test</scope>
+        </dependency>
 
     </dependencies>
 

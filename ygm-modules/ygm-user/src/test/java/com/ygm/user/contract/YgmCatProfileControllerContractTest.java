@@ -1,0 +1,73 @@
+package com.ygm.user.contract;
+
+import cn.dev33.satoken.stp.StpUtil;
+import com.atlassian.oai.validator.model.Request;
+import com.ygm.contract.openapi.OpenApiContractAssertions;
+import com.ygm.user.controller.YgmCatProfileController;
+import com.ygm.user.service.IYgmCatProfileService;
+import org.dromara.common.satoken.utils.LoginHelper;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+/**
+ * GET /cat-profiles 与契约对齐。
+ */
+@WebMvcTest(controllers = YgmCatProfileController.class)
+class YgmCatProfileControllerContractTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private IYgmCatProfileService catProfileService;
+
+    private MockedStatic<LoginHelper> loginHelper;
+    private MockedStatic<StpUtil> stpUtil;
+
+    @BeforeEach
+    void loginStub() {
+        loginHelper = mockStatic(LoginHelper.class);
+        loginHelper.when(LoginHelper::getUserId).thenReturn(10001L);
+        stpUtil = mockStatic(StpUtil.class);
+        stpUtil.when(StpUtil::checkLogin).thenAnswer(inv -> null);
+    }
+
+    @AfterEach
+    void closeStatics() {
+        stpUtil.close();
+        loginHelper.close();
+    }
+
+    @Test
+    void listReturns200Envelope() throws Exception {
+        when(catProfileService.listMine(10001L)).thenReturn(List.of());
+
+        MvcResult result = mockMvc.perform(get("/cat-profiles"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(200))
+            .andExpect(jsonPath("$.data").isArray())
+            .andReturn();
+        OpenApiContractAssertions.assertResponseMatchesSpec(
+            OpenApiContractAssertions.pathForContract(result.getRequest()),
+            Request.Method.GET,
+            result.getResponse().getStatus(),
+            result.getResponse().getContentType(),
+            result.getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+}

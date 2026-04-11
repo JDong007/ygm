@@ -1,0 +1,12 @@
+# 与 script/config/nacos/ygm-order.yml 保持一致；导入 Nacos 时任选其一目录
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}

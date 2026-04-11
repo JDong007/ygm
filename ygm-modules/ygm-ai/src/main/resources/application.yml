@@ -1,0 +1,38 @@
+server:
+  port: 9215
+
+spring:
+  application:
+    name: ygm-ai
+  profiles:
+    active: @profiles.active@
+
+mybatis-plus:
+  mapperPackage: org.dromara.**.mapper,com.ygm.**.mapper
+  typeAliasesPackage: org.dromara.**.domain,com.ygm.**.domain
+
+# 关闭第三方视觉 HTTP 时，使用图片 URL 哈希生成演示分；生产打开并配置 URL/密钥
+ygm:
+  ai:
+    vision-http-enabled: false
+    vision-api-url: ""
+    report-card-base-url: "https://cdn.example.invalid/ygm-ai/report/"
+
+---
+spring:
+  cloud:
+    nacos:
+      server-addr: @nacos.server@
+      username: @nacos.username@
+      password: @nacos.password@
+      discovery:
+        group: @nacos.discovery.group@
+        namespace: ${spring.profiles.active}
+      config:
+        group: @nacos.config.group@
+        namespace: ${spring.profiles.active}
+  config:
+    import:
+      - optional:nacos:application-common.yml
+      - optional:nacos:datasource.yml
+      - optional:nacos:${spring.application.name}.yml
