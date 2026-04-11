@@ -1,0 +1,10 @@
+# 契约测试：避免 Nacos 拉取 application-common 的 logback-plus（本模块 classpath 无该文件）
+spring:
+  cloud:
+    nacos:
+      config:
+        enabled: false
+      discovery:
+        enabled: false
+logging:
+  config: classpath:logback-test.xml

@@ -6,6 +6,7 @@ import com.ygm.contract.openapi.OpenApiContractAssertions;
 import com.ygm.social.controller.YgmMomentController;
 import com.ygm.social.domain.YgmMoment;
 import com.ygm.social.service.IYgmMomentService;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -23,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * GET /moments/feed 与契约对齐（无需登录）。
  */
+@Tag("dev")
 @WebMvcTest(controllers = YgmMomentController.class)
 class YgmMomentControllerContractTest {
 

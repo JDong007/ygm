@@ -10,6 +10,7 @@ import com.ygm.ai.service.IYgmCatScoreService;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * POST /cat-score/score 与契约对齐。
  */
+@Tag("dev")
 @WebMvcTest(controllers = YgmCatScoreController.class)
 class YgmCatScoreControllerContractTest {
 

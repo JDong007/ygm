@@ -12,6 +12,7 @@ import com.ygm.order.service.IYgmOrderService;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +41,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * 订单控制器 HTTP 契约（配合 openapi-app-cat-care.yaml）。
  */
+@Tag("dev")
 @WebMvcTest(controllers = YgmOrderController.class)
 class YgmOrderControllerContractTest {
 

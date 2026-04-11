@@ -5,10 +5,15 @@ import com.atlassian.oai.validator.model.Request;
 import com.ygm.contract.openapi.OpenApiContractAssertions;
 import com.ygm.user.controller.YgmUserAddressController;
 import com.ygm.user.domain.YgmUserAddress;
+import com.ygm.user.mapper.UserMapper;
+import com.ygm.user.mapper.YgmCatProfileMapper;
+import com.ygm.user.mapper.YgmUserAddressMapper;
+import com.ygm.user.service.IUserService;
 import com.ygm.user.service.IYgmUserAddressService;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,11 +34,21 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * 用户服务地址路径与 {@code openapi-app-cat-care.yaml} 对齐。
  */
+@Tag("dev")
 @WebMvcTest(controllers = YgmUserAddressController.class)
 class YgmUserAddressControllerContractTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockBean
+    private IUserService userService;
+    @MockBean
+    private UserMapper userMapper;
+    @MockBean
+    private YgmCatProfileMapper ygmCatProfileMapper;
+    @MockBean
+    private YgmUserAddressMapper ygmUserAddressMapper;
 
     @MockBean
     private IYgmUserAddressService userAddressService;

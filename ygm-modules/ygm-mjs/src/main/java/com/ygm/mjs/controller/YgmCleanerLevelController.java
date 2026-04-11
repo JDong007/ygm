@@ -25,6 +25,6 @@ public class YgmCleanerLevelController {
     @GetMapping("/thresholds")
     public R<String> thresholds() {
         YgmSysConfig row = sysConfigMapper.selectByConfigKey(YgmBizConfigKeys.MJS_LEVEL_THRESHOLDS);
-        return R.ok(row != null ? row.getConfigValue() : "[]");
+        return R.ok("操作成功", row != null ? row.getConfigValue() : "[]");
     }
 }

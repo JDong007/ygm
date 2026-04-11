@@ -4,6 +4,7 @@ import com.atlassian.oai.validator.model.Request;
 import com.ygm.contract.openapi.OpenApiContractAssertions;
 import com.ygm.mjs.controller.YgmCleanerLevelController;
 import com.ygm.mjs.mapper.YgmSysConfigMapper;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -20,6 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * GET /cleaner-levels/thresholds 与契约 {@code openapi-app-cat-care.yaml} 对齐。
  */
+@Tag("dev")
 @WebMvcTest(controllers = YgmCleanerLevelController.class)
 class YgmCleanerLevelControllerContractTest {
 
