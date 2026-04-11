@@ -60,6 +60,35 @@ paths:
               schema:
                 $ref: "#/components/schemas/RVoidOrList"
 
+  /cat-profiles/{id}:
+    get:
+      tags: [user]
+      summary: 当前用户名下单条猫咪档案
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RYgmCatProfile"
+
+  /cat-profiles/snapshots:
+    get:
+      tags: [user]
+      summary: 订单 cat_info 用档案快照（Map 列表）
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoidOrList"
+
   /user-addresses:
     get:
       tags: [user]
@@ -162,6 +191,18 @@ components:
             type: object
 
     RYgmOrder:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          nullable: true
+
+    RYgmCatProfile:
       type: object
       required: [code, msg]
       properties:
