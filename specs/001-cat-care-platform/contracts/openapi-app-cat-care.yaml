@@ -100,6 +100,24 @@ paths:
               schema:
                 $ref: "#/components/schemas/RVoidOrList"
 
+  /user-addresses/{id}:
+    get:
+      tags: [user]
+      summary: 按 id 查询当前用户服务地址
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RYgmUserAddress"
+
   /cleaner-levels/thresholds:
     get:
       tags: [mjs]
@@ -203,6 +221,18 @@ components:
           nullable: true
 
     RYgmCatProfile:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          nullable: true
+
+    RYgmUserAddress:
       type: object
       required: [code, msg]
       properties:

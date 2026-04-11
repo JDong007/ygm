@@ -4,6 +4,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.atlassian.oai.validator.model.Request;
 import com.ygm.contract.openapi.OpenApiContractAssertions;
 import com.ygm.user.controller.YgmUserAddressController;
+import com.ygm.user.domain.YgmUserAddress;
 import com.ygm.user.service.IYgmUserAddressService;
 import org.dromara.common.satoken.utils.LoginHelper;
 import org.junit.jupiter.api.AfterEach;
@@ -26,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * GET /user-addresses 与契约对齐。
+ * 用户服务地址路径与 {@code openapi-app-cat-care.yaml} 对齐。
  */
 @WebMvcTest(controllers = YgmUserAddressController.class)
 class YgmUserAddressControllerContractTest {
@@ -62,6 +63,26 @@ class YgmUserAddressControllerContractTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.code").value(200))
             .andExpect(jsonPath("$.data").isArray())
+            .andReturn();
+        OpenApiContractAssertions.assertResponseMatchesSpec(
+            OpenApiContractAssertions.pathForContract(result.getRequest()),
+            Request.Method.GET,
+            result.getResponse().getStatus(),
+            result.getResponse().getContentType(),
+            result.getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void getByIdReturns200Envelope() throws Exception {
+        YgmUserAddress addr = new YgmUserAddress();
+        addr.setId(3L);
+        addr.setCity("上海");
+        when(userAddressService.getMine(10001L, 3L)).thenReturn(addr);
+
+        MvcResult result = mockMvc.perform(get("/user-addresses/3"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(200))
+            .andExpect(jsonPath("$.data.id").value(3))
             .andReturn();
         OpenApiContractAssertions.assertResponseMatchesSpec(
             OpenApiContractAssertions.pathForContract(result.getRequest()),

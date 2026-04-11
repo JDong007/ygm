@@ -160,6 +160,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T062 `.github/dependabot.yml` 每周检查 `github-actions` 版本；`quickstart` 契约测试节一句说明
 - [x] T063 契约 CI 失败时 `actions/upload-artifact` 收集 `**/target/surefire-reports/`；工作流 `permissions.actions: write`
 - [x] T064 OpenAPI 补充 `GET /cat-profiles/{id}`、`GET /cat-profiles/snapshots` 与 `RYgmCatProfile`；契约测试覆盖
+- [x] T065 OpenAPI 补充 `GET /user-addresses/{id}` 与 `RYgmUserAddress`；契约测试覆盖
 
 ---
 
