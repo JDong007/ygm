@@ -155,6 +155,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T057 Document environment variables for third-party AI keys in `specs/001-cat-care-platform/research.md` deployment section (no secrets committed)
 - [x] T058 OpenAPI 契约：`specs/.../openapi-app-cat-care.yaml` 与 `ygm-cat-care-contract-tools` 内 classpath 副本保持逐字一致；约个喵模块契约测试通过 `swagger-request-validator` 严格校验；路径解析复用 `OpenApiContractAssertions.pathForContract`
 - [x] T059 增加 `script/check_cat_care_contracts.sh`（OpenAPI 双份 + DDL 与 specs 逐字一致）；`quickstart.md` 契约测试节说明用法
+- [x] T060 GitHub Actions：`.github/workflows/cat-care-contracts.yml` 在变更契约/约个喵模块时跑一致性脚本与 `mvn test`；`quickstart.md` 契约测试节注明 CI
 
 ---
 

@@ -1,0 +1,55 @@
+# 约个喵：OpenAPI/DDL 双份一致 + 契约测试（MockMvc + swagger-request-validator）
+name: Cat-care contracts
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cat-care-contracts.yml'
+      - 'specs/001-cat-care-platform/contracts/**'
+      - 'script/check_cat_care_contracts.sh'
+      - 'script/sql/update/update_cat_care*.sql'
+      - 'ygm-modules/ygm-cat-care-contract-tools/**'
+      - 'ygm-modules/ygm-mjs/**'
+      - 'ygm-modules/ygm-order/**'
+      - 'ygm-modules/ygm-social/**'
+      - 'ygm-modules/ygm-user/**'
+      - 'ygm-modules/ygm-ai/**'
+      - 'ygm-modules/pom.xml'
+      - 'pom.xml'
+  pull_request:
+    paths:
+      - '.github/workflows/cat-care-contracts.yml'
+      - 'specs/001-cat-care-platform/contracts/**'
+      - 'script/check_cat_care_contracts.sh'
+      - 'script/sql/update/update_cat_care*.sql'
+      - 'ygm-modules/ygm-cat-care-contract-tools/**'
+      - 'ygm-modules/ygm-mjs/**'
+      - 'ygm-modules/ygm-order/**'
+      - 'ygm-modules/ygm-social/**'
+      - 'ygm-modules/ygm-user/**'
+      - 'ygm-modules/ygm-ai/**'
+      - 'ygm-modules/pom.xml'
+      - 'pom.xml'
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: OpenAPI 与 DDL 副本一致性
+        run: bash script/check_cat_care_contracts.sh
+
+      - name: 契约测试（含 ygm-cat-care-contract-tools）
+        run: >-
+          mvn -B -ntp test
+          -pl ygm-modules/ygm-cat-care-contract-tools,ygm-modules/ygm-mjs,ygm-modules/ygm-order,ygm-modules/ygm-social,ygm-modules/ygm-user,ygm-modules/ygm-ai
+          -am
