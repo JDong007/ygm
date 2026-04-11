@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  # upload-artifact 在显式收紧 permissions 时需要可写
+  actions: write
 
 # 同一分支上新 push 时取消尚未跑完的旧任务，节省分钟数
 concurrency:
@@ -30,3 +32,11 @@ jobs:
 
       - name: 契约一致性 + 约个喵模块测试（与 script/ci_cat_care_verify.sh 一致）
         run: bash script/ci_cat_care_verify.sh
+
+      - name: 上传 Surefire 报告（失败时便于排查）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports-${{ github.run_id }}
+          path: '**/target/surefire-reports/'
+          if-no-files-found: ignore

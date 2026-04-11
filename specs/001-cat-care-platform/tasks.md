@@ -158,6 +158,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T060 GitHub Actions：`.github/workflows/cat-care-contracts.yml` 每次 push/PR 跑一致性脚本与约个喵相关 `mvn test`（可 workflow_dispatch）；`quickstart.md` 契约测试节注明 CI
 - [x] T061 `script/ci_cat_care_verify.sh` 聚合契约检查与 `mvn test`，供本地与 GitHub Actions 共用，避免重复维护 `-pl` 列表
 - [x] T062 `.github/dependabot.yml` 每周检查 `github-actions` 版本；`quickstart` 契约测试节一句说明
+- [x] T063 契约 CI 失败时 `actions/upload-artifact` 收集 `**/target/surefire-reports/`；工作流 `permissions.actions: write`
 
 ---
 

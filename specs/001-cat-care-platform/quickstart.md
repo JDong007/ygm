@@ -201,7 +201,7 @@ curl "http://localhost:8848/nacos/v1/ns/instanceList?serviceName=ygm-order"
 - **自动化**：各约个喵模块 `src/test/java/**/contract/` 下 `MockMvc` + `@WebMvcTest`，并通过 `ygm-cat-care-contract-tools`（swagger-request-validator）按 OpenAPI 严格校验响应及部分 POST 请求体。在模块目录执行 `mvn test`（勿依赖仓库根 `-am`，除非已修复父工程可选模块）。
 - **一致性脚本**：在仓库根执行 `bash script/check_cat_care_contracts.sh`，仅校验 OpenAPI 双份与 `sql-schema.sql` / `update_cat_care_ygm_core.sql` 是否逐字一致；失败时按终端 diff 同步后再提交。
 - **本地一键（与 CI 相同）**：仓库根执行 `bash script/ci_cat_care_verify.sh`，顺序为上述一致性检查 + 约个喵相关模块 `mvn test`（命令与 `.github/workflows/cat-care-contracts.yml` 共用，勿在 workflow 里再抄一份 `mvn -pl`）。
-- **CI**：每次 **push** 与 **pull_request** 都会跑该工作流（内部调用 `ci_cat_care_verify.sh`）；亦可在 Actions 里 **workflow_dispatch** 手动触发。仓库启用 Dependabot 后，`.github/dependabot.yml` 会按周提议更新 `github-actions`（如 `actions/checkout`）。
+- **CI**：每次 **push** 与 **pull_request** 都会跑该工作流（内部调用 `ci_cat_care_verify.sh`）；亦可在 Actions 里 **workflow_dispatch** 手动触发。失败时可在对应 Run 的 **Artifacts** 中下载 Surefire 报告。仓库启用 Dependabot 后，`.github/dependabot.yml` 会按周提议更新 `github-actions`（如 `actions/checkout`）。
 
 ## 开发指南
 
