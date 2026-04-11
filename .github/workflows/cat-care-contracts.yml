@@ -3,33 +3,7 @@ name: Cat-care contracts
 
 on:
   push:
-    paths:
-      - '.github/workflows/cat-care-contracts.yml'
-      - 'specs/001-cat-care-platform/contracts/**'
-      - 'script/check_cat_care_contracts.sh'
-      - 'script/sql/update/update_cat_care*.sql'
-      - 'ygm-modules/ygm-cat-care-contract-tools/**'
-      - 'ygm-modules/ygm-mjs/**'
-      - 'ygm-modules/ygm-order/**'
-      - 'ygm-modules/ygm-social/**'
-      - 'ygm-modules/ygm-user/**'
-      - 'ygm-modules/ygm-ai/**'
-      - 'ygm-modules/pom.xml'
-      - 'pom.xml'
   pull_request:
-    paths:
-      - '.github/workflows/cat-care-contracts.yml'
-      - 'specs/001-cat-care-platform/contracts/**'
-      - 'script/check_cat_care_contracts.sh'
-      - 'script/sql/update/update_cat_care*.sql'
-      - 'ygm-modules/ygm-cat-care-contract-tools/**'
-      - 'ygm-modules/ygm-mjs/**'
-      - 'ygm-modules/ygm-order/**'
-      - 'ygm-modules/ygm-social/**'
-      - 'ygm-modules/ygm-user/**'
-      - 'ygm-modules/ygm-ai/**'
-      - 'ygm-modules/pom.xml'
-      - 'pom.xml'
   workflow_dispatch:
 
 jobs:
