@@ -34,13 +34,6 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- workflow接口 -->
-            <dependency>
-                <groupId>com.ygm</groupId>
-                <artifactId>ygm-api-workflow</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
             <!-- 用户接口 -->
             <dependency>
                 <groupId>com.ygm</groupId>

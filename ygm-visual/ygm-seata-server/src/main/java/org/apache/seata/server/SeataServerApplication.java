@@ -27,6 +27,6 @@ import java.io.IOException;
 public class SeataServerApplication {
     public static void main(String[] args) throws IOException {
         // run the spring-boot application
-        SpringApplication.run(ServerApplication.class, args);
+        SpringApplication.run(SeataServerApplication.class, args);
     }
 }

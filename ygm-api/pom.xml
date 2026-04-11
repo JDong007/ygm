@@ -12,7 +12,6 @@
         <module>ygm-api-bom</module>
         <module>ygm-api-system</module>
         <module>ygm-api-resource</module>
-        <module>ygm-api-workflow</module>
         <module>ygm-api-user</module>
     </modules>
 
