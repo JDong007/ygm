@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ygm.contract.openapi.OpenApiContractAssertions;
 import com.ygm.order.controller.YgmOrderController;
 import com.ygm.order.domain.YgmOrder;
+import com.ygm.order.domain.dto.YgmOrderAcceptRequest;
 import com.ygm.order.domain.dto.YgmOrderCreateRequest;
 import com.ygm.order.service.IYgmOrderService;
 import org.dromara.common.satoken.utils.LoginHelper;
@@ -23,9 +24,12 @@ import org.springframework.test.web.servlet.MvcResult;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -109,5 +113,57 @@ class YgmOrderControllerContractTest {
             detail.getResponse().getStatus(),
             detail.getResponse().getContentType(),
             detail.getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void availableCleanersReturns200Envelope() throws Exception {
+        when(orderService.listAvailableCleaners(eq(10001L), eq(1L), isNull())).thenReturn(List.of());
+
+        MvcResult r = mockMvc.perform(get("/orders/1/available-cleaners"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(200))
+            .andExpect(jsonPath("$.data").isArray())
+            .andReturn();
+        OpenApiContractAssertions.assertResponseMatchesSpec(
+            OpenApiContractAssertions.pathForContract(r.getRequest()),
+            Request.Method.GET,
+            r.getResponse().getStatus(),
+            r.getResponse().getContentType(),
+            r.getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void acceptReturns200Envelope() throws Exception {
+        doNothing().when(orderService).acceptOrder(eq(10001L), eq(1L), any(YgmOrderAcceptRequest.class));
+        YgmOrderAcceptRequest body = new YgmOrderAcceptRequest();
+        body.setCleanerProfileId(50L);
+        String reqJson = objectMapper.writeValueAsString(body);
+        MvcResult m = mockMvc.perform(post("/orders/1/accept")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(reqJson))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(200))
+            .andReturn();
+        OpenApiContractAssertions.assertPostOrderAcceptInteractionMatchesSpec(
+            1L,
+            reqJson,
+            m.getResponse().getStatus(),
+            m.getResponse().getContentType(),
+            m.getResponse().getContentAsString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void completeReturns200Envelope() throws Exception {
+        doNothing().when(orderService).completeOrder(eq(10001L), eq(1L));
+
+        MvcResult m = mockMvc.perform(post("/orders/1/complete"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.code").value(200))
+            .andReturn();
+        OpenApiContractAssertions.assertPostOrderCompleteInteractionMatchesSpec(
+            1L,
+            m.getResponse().getStatus(),
+            m.getResponse().getContentType(),
+            m.getResponse().getContentAsString(StandardCharsets.UTF_8));
     }
 }

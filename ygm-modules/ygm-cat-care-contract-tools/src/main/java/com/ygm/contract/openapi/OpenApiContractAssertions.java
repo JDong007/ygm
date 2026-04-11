@@ -103,6 +103,37 @@ public final class OpenApiContractAssertions {
         assertNoErrors(VALIDATOR.validate(req, b.build()));
     }
 
+    /**
+     * 校验 POST /orders/{id}/accept 的请求与响应。
+     */
+    public static void assertPostOrderAcceptInteractionMatchesSpec(long orderId, String requestJson, int status,
+                                                                   String rawContentType, String responseJson) {
+        SimpleRequest req = SimpleRequest.Builder.post("/orders/" + orderId + "/accept")
+            .withContentType("application/json")
+            .withBody(requestJson == null ? "" : requestJson)
+            .build();
+        String ct = normalizeContentType(rawContentType);
+        SimpleResponse.Builder b = SimpleResponse.Builder.status(status).withBody(responseJson == null ? "" : responseJson);
+        if (ct != null) {
+            b = b.withContentType(ct);
+        }
+        assertNoErrors(VALIDATOR.validate(req, b.build()));
+    }
+
+    /**
+     * 校验 POST /orders/{id}/complete 的响应（无请求体）。
+     */
+    public static void assertPostOrderCompleteInteractionMatchesSpec(long orderId, int status,
+                                                                      String rawContentType, String responseJson) {
+        SimpleRequest req = SimpleRequest.Builder.post("/orders/" + orderId + "/complete").build();
+        String ct = normalizeContentType(rawContentType);
+        SimpleResponse.Builder b = SimpleResponse.Builder.status(status).withBody(responseJson == null ? "" : responseJson);
+        if (ct != null) {
+            b = b.withContentType(ct);
+        }
+        assertNoErrors(VALIDATOR.validate(req, b.build()));
+    }
+
     private static String normalizeContentType(String raw) {
         if (raw == null || raw.isBlank()) {
             return "application/json";

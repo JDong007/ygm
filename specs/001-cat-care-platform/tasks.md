@@ -161,6 +161,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T063 契约 CI 失败时 `actions/upload-artifact` 收集 `**/target/surefire-reports/`；工作流 `permissions.actions: write`
 - [x] T064 OpenAPI 补充 `GET /cat-profiles/{id}`、`GET /cat-profiles/snapshots` 与 `RYgmCatProfile`；契约测试覆盖
 - [x] T065 OpenAPI 补充 `GET /user-addresses/{id}` 与 `RYgmUserAddress`；契约测试覆盖
+- [x] T066 OpenAPI 补充 `GET /orders/{id}/available-cleaners`、`POST /orders/{id}/accept`、`POST /orders/{id}/complete`（`YgmOrderAcceptRequest`、`RVoid`）；契约断言与 `YgmOrderControllerContractTest` 覆盖
 
 ---
 

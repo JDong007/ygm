@@ -49,6 +49,71 @@ paths:
               schema:
                 $ref: "#/components/schemas/RYgmOrder"
 
+  /orders/{id}/available-cleaners:
+    get:
+      tags: [order]
+      summary: 待分配订单下可接单喵洁士列表
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: city
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoidOrList"
+
+  /orders/{id}/accept:
+    post:
+      tags: [order]
+      summary: 喵洁士接单
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/YgmOrderAcceptRequest"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoid"
+
+  /orders/{id}/complete:
+    post:
+      tags: [order]
+      summary: 用户确认订单完成
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RVoid"
+
   /cat-profiles:
     get:
       tags: [user]
@@ -300,6 +365,25 @@ components:
           type: number
         payAmount:
           type: number
+
+    YgmOrderAcceptRequest:
+      type: object
+      required: [cleanerProfileId]
+      properties:
+        cleanerProfileId:
+          type: integer
+          format: int64
+
+    RVoid:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          nullable: true
 
     YgmScoreRequest:
       type: object
