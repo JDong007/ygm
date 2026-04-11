@@ -24,6 +24,7 @@ hs_err_pid*
 
 # Java / IDE
 target/
+.flattened-pom.xml
 .idea/
 *.iml
 .DS_Store
