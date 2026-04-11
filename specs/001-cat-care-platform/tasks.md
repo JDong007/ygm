@@ -162,6 +162,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T064 OpenAPI 补充 `GET /cat-profiles/{id}`、`GET /cat-profiles/snapshots` 与 `RYgmCatProfile`；契约测试覆盖
 - [x] T065 OpenAPI 补充 `GET /user-addresses/{id}` 与 `RYgmUserAddress`；契约测试覆盖
 - [x] T066 OpenAPI 补充 `GET /orders/{id}/available-cleaners`、`POST /orders/{id}/accept`、`POST /orders/{id}/complete`（`YgmOrderAcceptRequest`、`RVoid`）；契约断言与 `YgmOrderControllerContractTest` 覆盖
+- [x] T067 契约 CI/本地脚本显式 `-DskipTests=false`（根 `pom.xml` 默认 `skipTests=true`）；约个喵 `*ContractTest` 标注 `@Tag("dev")` 以匹配 Surefire `groups`；OpenAPI 补全 `200` 的 `description` 与 `YgmOrderCreateRequest` 可空字段；`YgmCleanerLevelController` 使用 `R.ok(msg, data)`；`ygm-user` 契约测试提供测试侧日志/Nacos 关闭与 Dubbo/Mapper MockBean
 
 ---
 
