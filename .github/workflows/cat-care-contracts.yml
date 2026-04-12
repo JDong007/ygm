@@ -35,7 +35,7 @@ jobs:
 
       - name: 上传 Surefire 报告（失败时便于排查）
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: surefire-reports-${{ github.run_id }}
           path: '**/target/surefire-reports/'
