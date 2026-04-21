@@ -1,1 +1,1 @@
-org.dromara.common.idempotent.config.IdempotentAutoConfiguration
+com.ygm.common.idempotent.config.IdempotentAutoConfiguration

@@ -1,0 +1,32 @@
+# 约个喵 · 支付服务（ygm-pay）
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}
+
+# 商户参数请放 Nacos / 环境变量，勿提交真实私钥
+ygm:
+  pay:
+    # 网关 StripPrefix 后对外路径为 /pay/notify/*，需公网可访问
+    alipayNotifyUrl: https://your-domain.example.com/pay/notify/alipay
+    wechatNotifyUrl: https://your-domain.example.com/pay/notify/wechat
+    alipay:
+      serverUrl: https://openapi.alipay.com/gateway.do
+      appId: ""
+      privateKey: ""
+      alipayPublicKey: ""
+    wechat:
+      enabled: false
+      mchId: ""
+      mchSerialNo: ""
+      apiV3Key: ""
+      appId: ""
+      privateKeyPath: ""
+      privateKeyPem: ""

@@ -50,17 +50,6 @@
 
         <dependency>
             <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.ygm</groupId>
-                    <artifactId>ygm-common-mybatis</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
             <artifactId>ygm-common-security</artifactId>
         </dependency>
 
@@ -68,6 +57,11 @@
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-api-system</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-api-mall</artifactId>
         </dependency>
 
     </dependencies>

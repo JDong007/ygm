@@ -1,5 +1,5 @@
 com/aizuda/snailjob/server/starter/config/ActuatorAuthFilter.class
-org/dromara/snailjob/SnailJobServerApplication.class
-org/dromara/snailjob/SnailJobServerApplication__Javadoc.json
+com/ygm/snailjob/SnailJobServerApplication.class
+com/ygm/snailjob/SnailJobServerApplication__Javadoc.json
 com/aizuda/snailjob/server/starter/config/SecurityConfig.class
 com/aizuda/snailjob/server/starter/config/SecurityConfig__Javadoc.json

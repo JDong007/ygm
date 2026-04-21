@@ -1,1 +1,0 @@
-{"doc":" dubbo 配置类\n","fields":[],"enumConstants":[],"methods":[{"name":"customBeanFactoryPostProcessor","paramTypes":[],"doc":" dubbo自定义IP注入(避免IP不正确问题)\n"},{"name":"dubboExceptionHandler","paramTypes":[],"doc":" 异常处理器\n"}],"constructors":[]}

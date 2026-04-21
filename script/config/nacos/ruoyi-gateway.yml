@@ -36,6 +36,12 @@ spring:
                 - Path=/auth/**
               filters:
                 - StripPrefix=1
+            - id: ygm-user-app
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/user/**
+              filters:
+                - StripPrefix=1
             # 代码生成
             - id: ygm-gen
               uri: lb://ygm-gen

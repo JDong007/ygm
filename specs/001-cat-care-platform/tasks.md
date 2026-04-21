@@ -28,7 +28,7 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 
 ## Path Conventions (from plan.md)
 
-- Backend modules: `ygm-modules/ygm-user/`, new modules `ygm-mjs/`, `ygm-order/`, `ygm-social/`, `ygm-ai/`
+- Backend modules: `ygm-modules/ygm-user/`, new modules `ygm-mjs/`, `ygm-order/`, `ygm-pay/`, `ygm-social/`, `ygm-ai/`；共享封装 `ygm-common/ygm-common-pay/`、`ygm-api/ygm-api-pay/`
 - Java package base: `com.ygm.*`
 - SQL: `script/sql/update/` for incremental migrations; canonical DDL `specs/001-cat-care-platform/contracts/sql-schema.sql`
 - Nacos: `config/nacos/` (create if missing)
@@ -159,10 +159,24 @@ description: "Task list for 约个喵猫咪服务平台 (001-cat-care-platform)"
 - [x] T061 `script/ci_cat_care_verify.sh` 聚合契约检查与 `mvn test`，供本地与 GitHub Actions 共用，避免重复维护 `-pl` 列表
 - [x] T062 `.github/dependabot.yml` 每周检查 `github-actions` 版本；`quickstart` 契约测试节一句说明
 - [x] T063 契约 CI 失败时 `actions/upload-artifact` 收集 `**/target/surefire-reports/`；工作流 `permissions.actions: write`
-- [x] T064 OpenAPI 补充 `GET /cat-profiles/{id}`、`GET /cat-profiles/snapshots` 与 `RYgmCatProfile`；契约测试覆盖
-- [x] T065 OpenAPI 补充 `GET /user-addresses/{id}` 与 `RYgmUserAddress`；契约测试覆盖
+- [x] T064 OpenAPI 补充 `GET /user/cat/profiles/{id}`、`GET /cat-profiles/snapshots` 与 `RYgmCatProfile`；契约测试覆盖
+- [x] T065 OpenAPI 补充 `GET /user/address/{id}` 与 `RYgmUserAddress`；契约测试覆盖
 - [x] T066 OpenAPI 补充 `GET /orders/{id}/available-cleaners`、`POST /orders/{id}/accept`、`POST /orders/{id}/complete`（`YgmOrderAcceptRequest`、`RVoid`）；契约断言与 `YgmOrderControllerContractTest` 覆盖
 - [x] T067 契约 CI/本地脚本显式 `-DskipTests=false`（根 `pom.xml` 默认 `skipTests=true`）；约个喵 `*ContractTest` 标注 `@Tag("dev")` 以匹配 Surefire `groups`；OpenAPI 补全 `200` 的 `description` 与 `YgmOrderCreateRequest` 可空字段；`YgmCleanerLevelController` 使用 `R.ok(msg, data)`；`ygm-user` 契约测试提供测试侧日志/Nacos 关闭与 Dubbo/Mapper MockBean
+
+---
+
+## Phase 7: 支付与预约增强（US1 闭环后增量）
+
+**Purpose**：真实微信 / 支付宝预下单与异步通知、预约流程选人间详情与预下单 API；与本仓库 `ygm-pay`、`ygm-common-pay`、`ygm-api-pay` 对齐。
+
+- [x] T068 注册模块 `ygm-common-pay`、`ygm-api-pay`、`ygm-modules/ygm-pay` 于 `ygm-common/pom.xml`、`ygm-api/pom.xml`、`ygm-modules/pom.xml`；根 `pom.xml` 管理 `alipay-sdk-java`、`wechatpay-java` 版本
+- [x] T069 [P] `ygm-common-pay`：`com.ygm.common.pay.alipay.YgmAlipayAppClient`、`com.ygm.common.pay.wechat.YgmWechatJsapiClient` 封装官方 SDK
+- [x] T070 `ygm-api-pay`：`RemotePayService`、`RemoteOrderPayService` 与 `PayPrepayRequest` / `PayPrepayResult`；`ygm-order` 实现 `RemoteOrderPayServiceImpl`，`ygm-pay` 实现 `RemotePayServiceImpl`
+- [x] T071 `script/sql/update/alter_ygm_pay_record.sql` 创建 `ygm_pay_record`；Nacos `script/config/nacos/ygm-pay.yml`；网关 `/pay/**`、`/api/v1/pay/**` 与安全白名单 `/pay/notify/**`
+- [x] T072 [US1] 订单：`GET /order/{id}/available-cleaners/{cleanerProfileId}`、`POST /order/{id}/pay/prepay`；完成订单前校验实付金额已支付；OpenAPI 与 `ygm-cat-care-contract-tools` 副本同步
+- [x] T073 `script/ci_cat_care_verify.sh` 纳入 `ygm-modules/ygm-pay` 编译；`quickstart.md`、`research.md` 补充支付服务启动与配置说明
+- [x] T074 `contracts/sql-schema.sql` 与 `script/sql/update/update_cat_care_ygm_core.sql` 逐字一致（补齐 `user_type` 迁移说明注释、`ygm_moment.media_oss_ids`）；`script/check_cat_care_contracts.sh` 通过
 
 ---
 

@@ -12,7 +12,6 @@
         <module>ygm-common-bom</module>
         <module>ygm-common-alibaba-bom</module>
         <module>ygm-common-log</module>
-        <module>ygm-common-service-impl</module>
         <module>ygm-common-excel</module>
         <module>ygm-common-core</module>
         <module>ygm-common-redis</module>
@@ -38,12 +37,13 @@
         <module>ygm-common-sensitive</module>
         <module>ygm-common-json</module>
         <module>ygm-common-encrypt</module>
-        <module>ygm-common-tenant</module>
         <module>ygm-common-websocket</module>
         <module>ygm-common-social</module>
         <module>ygm-common-nacos</module>
         <module>ygm-common-bus</module>
         <module>ygm-common-sse</module>
+        <module>ygm-common-ai</module>
+        <module>ygm-common-pay</module>
     </modules>
 
     <artifactId>ygm-common</artifactId>

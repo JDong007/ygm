@@ -1,127 +1,100 @@
 package com.ygm.user.domain;
 
-import cn.idev.excel.annotation.ExcelProperty;
-import org.dromara.common.mybatis.core.domain.BaseEntity;
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import java.util.Date;
 
 import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.Date;
 
 /**
- * 用户基础信息对象 users
+ * 用户主表 {@code ygm_user}
  *
- * @author JingDong
- * @date 2026-04-03
+ * @author ygm
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
-@TableName("user")
-public class User extends BaseEntity {
+@TableName("ygm_user")
+public class User implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 用户ID
-     */
-    @TableId(value = "id")
-    private Long userId;
+    /** 用户ID */
+    @TableId("id")
+    private Long id;
 
-    /**
-     * 微信openid
-     */
-    private String openid;
+    /** 用户编号 */
+    @TableField("user_no")
+    private String userNo;
 
-    /**
-     * 微信unionid
-     */
-    private String unionid;
-
-    /**
-     * 手机号
-     */
-    private String phone;
-
-    /**
-     * 用户名
-     */
+    /** 用户名（登录用） */
     private String username;
 
-    /**
-     * 真实姓名
-     */
-    private String realName;
+    /** 密码（BCrypt） */
+    private String password;
 
-    /**
-     * 身份证号（加密存储）
-     */
-    private String idCard;
+    /** 手机号 */
+    private String phone;
 
-    /**
-     * 身份证正面照
-     */
-    private String idCardFrontUrl;
-
-    /**
-     * 身份证反面照
-     */
-    private String idCardBackUrl;
-
-    /**
-     * 头像
-     */
-    private String avatarUrl;
-
-    /**
-     * 昵称
-     */
+    /** 昵称 */
     private String nickname;
 
-    /**
-     * 角色：1-铲屎官，2-喵洁士，3-两者皆是
-     */
-    private Long role;
+    /** 头像 URL */
+    private String avatar;
 
-    /** 1铲屎官 2喵洁士 3双重身份，对应合约 {@code ygm_user.user_type} */
+    /** 性别：0未知 1男 2女 */
+    private Integer gender;
+
+    /** 生日 */
+    private LocalDate birthday;
+
+    /** 邮箱 */
+    private String email;
+
+    /** 用户类型：user-铲屎官，mjs-喵洁士，all-两者皆是 */
     @TableField("user_type")
-    private Integer userType;
+    private String userType;
 
-    /**
-     * 状态：0-待认证，1-正常，2-冻结，3-注销
-     */
-    private Long status;
+    /** 状态：0禁用 1正常 2黑名单 */
+    private Integer status;
 
-    /**
-     * 客户端
-     */
-    private String clientKey;
+    /** 紧急联系人姓名 */
+    @TableField("emergency_contact_name")
+    private String emergencyContactName;
 
-    /**
-     * 设备类型
-     */
-    private String deviceType;
+    /** 紧急联系人电话 */
+    @TableField("emergency_contact_phone")
+    private String emergencyContactPhone;
 
-    /**
-     * 登录ip
-     */
-    private String loginIp;
+    /** 积分余额 */
+    @TableField("point_balance")
+    private Integer pointBalance;
 
-    /**
-     * 登录时间
-     */
-    private Date loginDate;
+    /** 微信 openid */
+    @TableField("open_id")
+    private String openId;
 
-    /**
-     *
-     */
+    /** 微信 unionid */
+    @TableField("union_id")
+    private String unionId;
+
+    /** 最近登录时间 */
+    @TableField("last_login_time")
+    private Date lastLoginTime;
+
+    /** 最近登录 IP */
+    @TableField("last_login_ip")
+    private String lastLoginIp;
+
+    @TableField("created_at")
     private Date createdAt;
 
-    /**
-     *
-     */
+    @TableField("updated_at")
     private Date updatedAt;
 
-
+    @TableField("deleted_at")
+    private Date deletedAt;
 }

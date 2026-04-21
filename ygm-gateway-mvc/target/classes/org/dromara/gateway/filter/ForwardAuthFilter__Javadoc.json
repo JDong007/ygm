@@ -1,1 +1,0 @@
-{"doc":" 转发请求头过滤器:\n 1. 动态透传 X-Forwarded-Prefix\n 2. 转发内部 same-token\n\n @author Lion Li\n","fields":[],"enumConstants":[],"methods":[],"constructors":[]}

@@ -1,33 +1,35 @@
 package com.ygm.user.service.impl;
 
-import org.dromara.common.core.utils.MapstructUtils;
-import org.dromara.common.core.utils.StringUtils;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
-import org.dromara.common.mybatis.core.page.PageQuery;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import cn.dev33.satoken.stp.StpUtil;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-
-import java.util.Map;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.crypto.digest.BCrypt;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.ygm.user.domain.User;
 import com.ygm.user.domain.bo.UserBo;
 import com.ygm.user.domain.dto.LoginDto;
 import com.ygm.user.domain.vo.UserVo;
-import com.ygm.user.domain.User;
 import com.ygm.user.mapper.UserMapper;
 import com.ygm.user.service.IUserService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import com.ygm.common.core.enums.UserType;
+import com.ygm.common.core.utils.MapstructUtils;
+import com.ygm.common.core.utils.StringUtils;
+import com.ygm.common.mybatis.core.page.PageQuery;
+import com.ygm.common.mybatis.core.page.TableDataInfo;
+import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Collection;
+import java.util.List;
 
 /**
- * 用户基础信息Service业务层处理
+ * 用户主表 ygm_user Service
  *
- * @author JingDong
- * @date 2026-04-03
+ * @author ygm
  */
 @Slf4j
 @RequiredArgsConstructor
@@ -36,24 +38,11 @@ public class UserServiceImpl implements IUserService {
 
     private final UserMapper baseMapper;
 
-    /**
-     * 查询用户基础信息
-     *
-     * @param id 主键
-     * @return 用户基础信息
-     */
     @Override
-    public UserVo queryById(Long id){
+    public UserVo queryById(Long id) {
         return baseMapper.selectVoById(id);
     }
 
-    /**
-     * 分页查询用户基础信息列表
-     *
-     * @param bo        查询条件
-     * @param pageQuery 分页参数
-     * @return 用户基础信息分页列表
-     */
     @Override
     public TableDataInfo<UserVo> queryPageList(UserBo bo, PageQuery pageQuery) {
         LambdaQueryWrapper<User> lqw = buildQueryWrapper(bo);
@@ -61,12 +50,6 @@ public class UserServiceImpl implements IUserService {
         return TableDataInfo.build(result);
     }
 
-    /**
-     * 查询符合条件的用户基础信息列表
-     *
-     * @param bo 查询条件
-     * @return 用户基础信息列表
-     */
     @Override
     public List<UserVo> queryList(UserBo bo) {
         LambdaQueryWrapper<User> lqw = buildQueryWrapper(bo);
@@ -74,32 +57,24 @@ public class UserServiceImpl implements IUserService {
     }
 
     private LambdaQueryWrapper<User> buildQueryWrapper(UserBo bo) {
-        Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
-        lqw.orderByAsc(User::getUserId);
-        lqw.eq(StringUtils.isNotBlank(bo.getOpenid()), User::getOpenid, bo.getOpenid());
-        lqw.eq(StringUtils.isNotBlank(bo.getUnionid()), User::getUnionid, bo.getUnionid());
+        lqw.orderByAsc(User::getId);
+        lqw.eq(StringUtils.isNotBlank(bo.getUserNo()), User::getUserNo, bo.getUserNo());
+        lqw.eq(StringUtils.isNotBlank(bo.getUsername()), User::getUsername, bo.getUsername());
         lqw.eq(StringUtils.isNotBlank(bo.getPhone()), User::getPhone, bo.getPhone());
-        lqw.like(StringUtils.isNotBlank(bo.getRealName()), User::getRealName, bo.getRealName());
-        lqw.eq(StringUtils.isNotBlank(bo.getIdCard()), User::getIdCard, bo.getIdCard());
-        lqw.eq(StringUtils.isNotBlank(bo.getIdCardFrontUrl()), User::getIdCardFrontUrl, bo.getIdCardFrontUrl());
-        lqw.eq(StringUtils.isNotBlank(bo.getIdCardBackUrl()), User::getIdCardBackUrl, bo.getIdCardBackUrl());
-        lqw.eq(StringUtils.isNotBlank(bo.getAvatarUrl()), User::getAvatarUrl, bo.getAvatarUrl());
         lqw.like(StringUtils.isNotBlank(bo.getNickname()), User::getNickname, bo.getNickname());
-        lqw.eq(bo.getUserType() != null, User::getUserType, bo.getUserType());
-        lqw.eq(bo.getRole() != null, User::getRole, bo.getRole());
+        lqw.eq(StringUtils.isNotBlank(bo.getAvatar()), User::getAvatar, bo.getAvatar());
+        lqw.eq(bo.getGender() != null, User::getGender, bo.getGender());
+        lqw.eq(StringUtils.isNotBlank(bo.getEmail()), User::getEmail, bo.getEmail());
+        lqw.eq(StringUtils.isNotBlank(bo.getUserType()), User::getUserType, bo.getUserType());
         lqw.eq(bo.getStatus() != null, User::getStatus, bo.getStatus());
+        lqw.eq(StringUtils.isNotBlank(bo.getOpenId()), User::getOpenId, bo.getOpenId());
+        lqw.eq(StringUtils.isNotBlank(bo.getUnionId()), User::getUnionId, bo.getUnionId());
         lqw.eq(bo.getCreatedAt() != null, User::getCreatedAt, bo.getCreatedAt());
         lqw.eq(bo.getUpdatedAt() != null, User::getUpdatedAt, bo.getUpdatedAt());
         return lqw;
     }
 
-    /**
-     * 新增用户基础信息
-     *
-     * @param bo 用户基础信息
-     * @return 是否新增成功
-     */
     @Override
     public Boolean insertByBo(UserBo bo) {
         User add = MapstructUtils.convert(bo, User.class);
@@ -107,17 +82,11 @@ public class UserServiceImpl implements IUserService {
         boolean flag = baseMapper.insert(add) > 0;
         if (flag) {
             assert add != null;
-            bo.setId(add.getUserId());
+            bo.setId(add.getId());
         }
         return flag;
     }
 
-    /**
-     * 修改用户基础信息
-     *
-     * @param bo 用户基础信息
-     * @return 是否修改成功
-     */
     @Override
     public Boolean updateByBo(UserBo bo) {
         User update = MapstructUtils.convert(bo, User.class);
@@ -125,82 +94,59 @@ public class UserServiceImpl implements IUserService {
         return baseMapper.updateById(update) > 0;
     }
 
-    /**
-     * 保存前的数据校验
-     */
-    private void validEntityBeforeSave(User entity){
-        //TODO 做一些数据校验,如唯一约束
+    private void validEntityBeforeSave(User entity) {
+        // TODO 唯一约束等校验
     }
 
-    /**
-     * 校验并批量删除用户基础信息信息
-     *
-     * @param ids     待删除的主键集合
-     * @param isValid 是否进行有效性校验
-     * @return 是否删除成功
-     */
     @Override
     public Boolean deleteWithValidByIds(Collection<Long> ids, Boolean isValid) {
-        if(isValid){
-            //TODO 做一些业务上的校验,判断是否需要校验
+        if (Boolean.TRUE.equals(isValid)) {
+            // TODO 业务校验
         }
         return baseMapper.deleteByIds(ids) > 0;
     }
 
-    /**
-     * 用户登录
-     *
-     * @param loginDto 登录信息
-     * @return 用户信息
-     */
     @Override
     public UserVo login(LoginDto loginDto) {
-        // 根据手机号查询用户
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
         lqw.eq(User::getPhone, loginDto.getPhone());
         User user = baseMapper.selectOne(lqw);
 
-        // 如果用户不存在，自动注册
         if (user == null) {
             user = new User();
+            user.setUserNo("U" + IdUtil.fastSimpleUUID());
             user.setPhone(loginDto.getPhone());
-            user.setUsername(loginDto.getPhone());
-            user.setOpenid(loginDto.getOpenid());
-            user.setUnionid(loginDto.getUnionid());
+            user.setUsername(StringUtils.isNotBlank(loginDto.getUsername()) ? loginDto.getUsername() : loginDto.getPhone());
+            user.setPassword(BCrypt.hashpw("MP_LOGIN_" + loginDto.getPhone(), BCrypt.gensalt()));
+            user.setOpenId(loginDto.getOpenid());
+            user.setUnionId(loginDto.getUnionid());
             user.setNickname("用户" + loginDto.getPhone().substring(7));
-            user.setStatus(0L); // 待认证
-            user.setRole(1L); // 默认为铲屎官
+            user.setStatus(1);
+            user.setUserType(UserType.USER.getUserType());
+            user.setGender(0);
+            user.setPointBalance(0);
             baseMapper.insert(user);
         }
 
-        // 检查用户状态
-        if (user.getStatus() == 2L) {
-            throw new RuntimeException("账号已被冻结");
-        }
-        if (user.getStatus() == 3L) {
-            throw new RuntimeException("账号已注销");
+        if (user.getStatus() != null && user.getStatus() != 1) {
+            if (user.getStatus() == 0) {
+                throw new RuntimeException("账号已禁用");
+            }
+            if (user.getStatus() == 2) {
+                throw new RuntimeException("账号已列入黑名单");
+            }
+            throw new RuntimeException("账号状态异常");
         }
 
         return MapstructUtils.convert(user, UserVo.class);
     }
 
-    /**
-     * 用户登出
-     *
-     * @return 是否成功
-     */
     @Override
     public Boolean logout() {
         StpUtil.logout();
         return true;
     }
 
-    /**
-     * 根据手机号查询用户
-     *
-     * @param phone 手机号
-     * @return 用户基础信息
-     */
     @Override
     public UserVo queryByPhone(String phone) {
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
@@ -209,7 +155,7 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
-    public Boolean registerUser(UserBo userBo, String tenantId) {
+    public Boolean registerUser(UserBo userBo) {
         User user = MapstructUtils.convert(userBo, User.class);
         return baseMapper.insert(user) > 0;
     }
@@ -217,31 +163,81 @@ public class UserServiceImpl implements IUserService {
     @Override
     public String selectUserNameById(Long userId) {
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
-        lqw.eq(User::getUserId, userId);
+        lqw.eq(User::getId, userId);
         lqw.select(User::getUsername);
         User user = baseMapper.selectOne(lqw);
-        if (user != null) {
-            return user.getUsername();
-        }
-        return "";
+        return user != null ? user.getUsername() : "";
     }
 
     @Override
     public String selectNicknameById(Long userId) {
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
-        lqw.eq(User::getUserId, userId);
+        lqw.eq(User::getId, userId);
         lqw.select(User::getNickname);
         User user = baseMapper.selectOne(lqw);
-        if (user != null) {
-            return user.getNickname();
-        }
-        return "";
+        return user != null ? user.getNickname() : "";
     }
 
     @Override
     public User selectUserByOpenid(String openid) {
         LambdaQueryWrapper<User> lqw = Wrappers.lambdaQuery();
-        lqw.eq(User::getOpenid, openid);
+        lqw.eq(User::getOpenId, openid);
         return baseMapper.selectOne(lqw);
+    }
+
+    @Override
+    public UserVo selectUserById(Long userId) {
+        return baseMapper.selectVoById(userId);
+    }
+
+    @Override
+    public boolean checkPhoneUnique(UserBo user) {
+        boolean exist = baseMapper.exists(new LambdaQueryWrapper<User>()
+                .eq(User::getPhone, user.getPhone())
+                .ne(ObjectUtil.isNotNull(user.getId()), User::getId, user.getId()));
+        return !exist;
+    }
+
+    @Override
+    public boolean checkEmailUnique(UserBo user) {
+        boolean exist = baseMapper.exists(new LambdaQueryWrapper<User>()
+                .eq(User::getEmail, user.getEmail())
+                .ne(ObjectUtil.isNotNull(user.getId()), User::getId, user.getId()));
+        return !exist;
+    }
+
+    @Override
+    public Integer updateUserProfile(UserBo user) {
+        return baseMapper.update(null,
+                new LambdaUpdateWrapper<User>()
+                        .set(ObjectUtil.isNotNull(user.getNickname()), User::getNickname, user.getNickname())
+                        .set(User::getPhone, user.getPhone())
+                        .set(User::getEmail, user.getEmail())
+                        .set(User::getGender, user.getGender())
+                        .set(ObjectUtil.isNotNull(user.getBirthday()),User::getBirthday, user.getBirthday())
+                        .eq(User::getId, user.getId()));
+    }
+
+    @Override
+    public Integer resetUserPwd(Long userId, String password) {
+        return baseMapper.update(null,
+                new LambdaUpdateWrapper<User>()
+                        .set(User::getPassword, password)
+                        .eq(User::getId, userId));
+    }
+
+    /**
+     * 修改用户头像
+     *
+     * @param userId 用户ID
+     * @param avatar 头像地址
+     * @return 结果
+     */
+    @Override
+    public Boolean updateUserAvatar(Long userId, Long avatar) {
+        return baseMapper.update(null,
+                new LambdaUpdateWrapper<User>()
+                        .set(User::getAvatar, avatar)
+                        .eq(User::getId, userId)) > 0;
     }
 }

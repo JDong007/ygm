@@ -1,24 +1,20 @@
 package com.ygm.user.domain.vo;
 
-import java.util.Date;
-
-import com.ygm.user.domain.User;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
 import cn.idev.excel.annotation.ExcelProperty;
-import org.dromara.common.excel.annotation.ExcelDictFormat;
-import org.dromara.common.excel.convert.ExcelDictConvert;
+import com.ygm.user.domain.User;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-
+import java.time.LocalDate;
+import java.util.Date;
 
 /**
- * 用户基础信息视图对象 users
+ * 用户主表 {@code ygm_user} 视图对象
  *
- * @author JingDong
- * @date 2026-04-03
+ * @author ygm
  */
 @Data
 @ExcelIgnoreUnannotated
@@ -28,122 +24,55 @@ public class UserVo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 用户ID
-     */
-    @ExcelProperty(value = "用户ID")
-    private Long userId;
+    @ExcelProperty("用户ID")
+    private Long id;
 
-    /**
-     * 微信openid
-     */
-    @ExcelProperty(value = "微信openid")
-    private String openid;
+    @ExcelProperty("用户编号")
+    private String userNo;
 
-    /**
-     * 微信unionid
-     */
-    @ExcelProperty(value = "微信unionid")
-    private String unionid;
-
-    /**
-     * 手机号
-     */
-    @ExcelProperty(value = "手机号")
-    private String phone;
-
-    @ExcelProperty(value = "用户名")
+    @ExcelProperty("用户名")
     private String username;
 
-    /**
-     * 真实姓名
-     */
-    @ExcelProperty(value = "真实姓名")
-    private String realName;
+    private String password;
 
-    /**
-     * 身份证号（加密存储）
-     */
-    @ExcelProperty(value = "身份证号", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(readConverterExp = "加=密存储")
-    private String idCard;
+    @ExcelProperty("手机号")
+    private String phone;
 
-    /**
-     * 身份证正面照
-     */
-    @ExcelProperty(value = "身份证正面照")
-    private String idCardFrontUrl;
-
-    /**
-     * 身份证反面照
-     */
-    @ExcelProperty(value = "身份证反面照")
-    private String idCardBackUrl;
-
-    /**
-     * 头像
-     */
-    @ExcelProperty(value = "头像")
-    private String avatarUrl;
-
-    /**
-     * 昵称
-     */
-    @ExcelProperty(value = "昵称")
+    @ExcelProperty("昵称")
     private String nickname;
 
-    @ExcelProperty(value = "用户类型")
-    private Integer userType;
+    @ExcelProperty("头像")
+    private String avatar;
 
-    /**
-     * 角色：1-铲屎官，2-喵洁士，3-两者皆是
-     */
-    @ExcelProperty(value = "角色：1-铲屎官，2-喵洁士，3-两者皆是")
-    private Long role;
+    private Integer gender;
 
-    /**
-     * 状态：0-待认证，1-正常，2-冻结，3-注销
-     */
-    @ExcelProperty(value = "状态：0-待认证，1-正常，2-冻结，3-注销")
-    private Long status;
+    private LocalDate birthday;
 
-    /**
-     * 客户端
-     */
-    private String clientKey;
+    private String email;
 
-    /**
-     * 设备类型
-     */
-    private String deviceType;
+    @ExcelProperty("用户类型")
+    private String userType;
 
+    @ExcelProperty("状态")
+    private Integer status;
 
-    /**
-     * 登录ip
-     */
-    private String loginIp;
+    private String emergencyContactName;
 
-    /**
-     * 登录时间
-     */
-    private String loginDate;
+    private String emergencyContactPhone;
 
-    /**
-     *
-     */
-    @ExcelProperty(value = "")
+    private Integer pointBalance;
+
+    private String openId;
+
+    private String unionId;
+
+    private Date lastLoginTime;
+
+    private String lastLoginIp;
+
     private Date createdAt;
 
-    /**
-     *
-     */
-    @ExcelProperty(value = "")
     private Date updatedAt;
 
-    /**
-     * 租户ID
-     */
-    @ExcelProperty(value = "租户ID")
-    private String tenantId;
-
+    private Date deletedAt;
 }

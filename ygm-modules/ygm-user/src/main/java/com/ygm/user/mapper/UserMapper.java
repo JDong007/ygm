@@ -2,7 +2,7 @@ package com.ygm.user.mapper;
 
 import com.ygm.user.domain.User;
 import com.ygm.user.domain.vo.UserVo;
-import org.dromara.common.mybatis.core.mapper.BaseMapperPlus;
+import com.ygm.common.mybatis.core.mapper.BaseMapperPlus;
 
 /**
  * 用户基础信息Mapper接口

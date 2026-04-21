@@ -29,6 +29,11 @@
             <artifactId>ygm-common-excel</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-redis</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

@@ -22,10 +22,7 @@
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-log</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-service-impl</artifactId>
-        </dependency>
+
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-doc</artifactId>
@@ -46,13 +43,25 @@
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-seata</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-        </dependency>
+
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-api-mjs</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-api-pay</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-api-user</artifactId>
         </dependency>
 
         <dependency>

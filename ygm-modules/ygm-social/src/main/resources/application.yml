@@ -1,27 +1,36 @@
+# Tomcat
 server:
-  port: 9214
+  port: 9203
 
+# MapStruct Plus 配置
+mapstruct-plus:
+  strategy:
+    # 只使用 @AutoMapper 注解显式定义的映射，不自动扫描
+    type: MANUAL
+
+# Spring
 spring:
   application:
+    # 应用名称
     name: ygm-social
   profiles:
+    # 环境配置
     active: @profiles.active@
 
-mybatis-plus:
-  mapperPackage: org.dromara.**.mapper,com.ygm.**.mapper
-  typeAliasesPackage: org.dromara.**.domain,com.ygm.**.domain
-
----
+--- # nacos 配置
 spring:
   cloud:
     nacos:
+      # nacos 服务地址
       server-addr: @nacos.server@
       username: @nacos.username@
       password: @nacos.password@
       discovery:
+        # 注册组
         group: @nacos.discovery.group@
         namespace: ${spring.profiles.active}
       config:
+        # 配置组
         group: @nacos.config.group@
         namespace: ${spring.profiles.active}
   config:

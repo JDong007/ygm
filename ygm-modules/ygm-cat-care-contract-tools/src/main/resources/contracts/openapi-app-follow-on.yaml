@@ -1,0 +1,385 @@
+openapi: 3.0.3
+info:
+  title: 约个喵 C 端 API — 003 后续能力（增量）
+  description: |
+    与 `openapi-app-cat-care.yaml` 叠加使用；本文件仅描述 003 spec 增量路径。
+    网关访问订单服务完整路径示例：`/order` + 下表路径（经 StripPrefix 后服务内与 `OrderController` 一致，通常 **无** 额外的 `/orders` 前缀，与 001 主契约书写风格并存）。
+  version: "1.0.0"
+
+tags:
+  - name: dispute
+    description: 订单诉求/纠纷
+  - name: lostcat
+    description: 寻猫启示与线索
+  - name: assistant
+    description: 猫咪助手会话
+  - name: welfare-map
+    description: 投喂点/地图与 TNR
+  - name: mall
+    description: 商城订单与履约
+  - name: insight
+    description: 喵星云服务摘要
+
+paths:
+  /orders/{id}/disputes:
+    post:
+      tags: [dispute]
+      summary: 针对服务订单发起诉求
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, description, disputeType]
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                disputeType:
+                  type: integer
+      responses:
+        "200":
+          description: 成功，data 为诉求 id
+
+  /orders/{id}/disputes/current:
+    get:
+      tags: [dispute]
+      summary: 当前订单进行中的诉求摘要
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功，可能为空
+
+  /lost-cats:
+    post:
+      tags: [lostcat]
+      summary: 发布寻猫启示
+      responses:
+        "200":
+          description: 成功
+
+  /lost-cats/{id}:
+    get:
+      tags: [lostcat]
+      summary: 寻猫启示详情
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /lost-cats/{id}/clues:
+    post:
+      tags: [lostcat]
+      summary: 提交线索
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /lost-cats/{id}/match-candidates:
+    get:
+      tags: [lostcat]
+      summary: 候选匹配列表（含人工确认态）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /lost-cats/{id}/match-candidates/{candidateId}:
+    patch:
+      tags: [lostcat]
+      summary: 发布者标记候选（疑似/排除）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: candidateId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /lost-cats/{id}/close:
+    post:
+      tags: [lostcat]
+      summary: 发布者关闭启示（已找回/已放弃）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /ai/sessions:
+    post:
+      tags: [assistant]
+      summary: 创建猫咪助手会话
+      responses:
+        "200":
+          description: 成功，data 含 sessionId
+
+  /ai/sessions/{sessionId}/messages:
+    post:
+      tags: [assistant]
+      summary: 发送消息（流式与否由实现决定，契约层可为同步响应）
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功
+
+  /feeding-points/nearby:
+    get:
+      tags: [welfare-map]
+      summary: 附近投喂点/地图标记
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema:
+            type: number
+            format: double
+        - name: lng
+          in: query
+          required: true
+          schema:
+            type: number
+            format: double
+        - name: radiusKm
+          in: query
+          required: false
+          description: 默认约 5km，最大 50km
+          schema:
+            type: number
+            format: double
+      responses:
+        "200":
+          description: 成功
+
+  /feeding-points/report:
+    post:
+      tags: [welfare-map]
+      summary: 上报新投喂点（需登录）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [longitude, latitude]
+              properties:
+                locationName: { type: string }
+                address: { type: string }
+                longitude: { type: number }
+                latitude: { type: number }
+                serviceRadius: { type: integer }
+                photos:
+                  type: array
+                  items: { type: string }
+                catCount: { type: integer }
+                isNeutered: { type: integer }
+                urgencyLevel: { type: integer }
+      responses:
+        "200":
+          description: 成功，data 为投喂点 id
+
+  /tnr/activities:
+    get:
+      tags: [welfare-map]
+      summary: 报名中的 TNR/救助活动列表（公开）
+      responses:
+        "200":
+          description: 成功
+
+  /tnr/my-signups:
+    get:
+      tags: [welfare-map]
+      summary: 当前用户的活动报名记录（需登录）
+      responses:
+        "200":
+          description: 成功
+
+  /tnr/activities/{id}/signup:
+    post:
+      tags: [welfare-map]
+      summary: TNR/活动报名
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功，data 为报名记录 id
+
+  /mall/products:
+    get:
+      tags: [mall]
+      summary: 上架商品列表（公开）
+      responses:
+        "200":
+          description: 成功
+
+  /mall/products/{id}:
+    get:
+      tags: [mall]
+      summary: 商品详情与 SKU（公开）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /mall/cart:
+    get:
+      tags: [mall]
+      summary: 当前用户购物车（需登录）
+      responses:
+        "200":
+          description: 成功
+
+  /mall/cart/items:
+    post:
+      tags: [mall]
+      summary: 加入购物车（需登录）
+      responses:
+        "200":
+          description: 成功
+
+  /mall/cart/items/{skuId}:
+    delete:
+      tags: [mall]
+      summary: 删除购物车行（需登录）
+      parameters:
+        - name: skuId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /mall/orders:
+    post:
+      tags: [mall]
+      summary: 提交商城订单（需登录）
+      responses:
+        "200":
+          description: 成功，data 为订单 id
+
+  /mall/orders/{id}:
+    get:
+      tags: [mall]
+      summary: 商城订单详情（需登录）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /mall/orders/{id}/pay/prepay:
+    post:
+      tags: [mall]
+      summary: 商城订单预支付（需登录）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /mall/orders/{id}/logistics:
+    get:
+      tags: [mall]
+      summary: 商城订单物流/可跟踪状态
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功
+
+  /order/{id}/service-insight:
+    get:
+      tags: [insight]
+      summary: 服务订单喵星云摘要/报告（网关 `/order/**` StripPrefix=1 后为 `/{id}/service-insight`）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功（无录像时 data 含不可用原因）

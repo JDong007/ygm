@@ -1,1 +1,0 @@
-{"doc":" token 控制\n\n @author Lion Li\n","fields":[],"enumConstants":[],"methods":[{"name":"login","paramTypes":["java.lang.String"],"doc":" 登录方法\n\n @param body 登录信息\n @return 结果\n"},{"name":"register","paramTypes":["org.dromara.auth.form.RegisterBody"],"doc":" 用户注册\n"}],"constructors":[]}

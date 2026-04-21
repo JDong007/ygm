@@ -1,7 +1,7 @@
 /Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/apache/dubbo/metadata/store/redis/RedisMetadataReport.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/filter/DubboRequestFilter.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/config/DubboConfiguration.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/properties/DubboCustomProperties.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/config/CustomBeanFactoryPostProcessor.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/enumd/RequestLogEnum.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/org/dromara/common/dubbo/handler/DubboExceptionHandler.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/config/CustomBeanFactoryPostProcessor.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/properties/DubboCustomProperties.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/config/DubboConfiguration.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/handler/DubboExceptionHandler.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/filter/DubboRequestFilter.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-dubbo/src/main/java/com/ygm/common/dubbo/enumd/RequestLogEnum.java

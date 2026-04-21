@@ -1,7 +1,7 @@
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/controller/SseController.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/dto/SseMessageDto.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/core/SseEmitterManager.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/utils/SseMessageUtils.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/config/SseAutoConfiguration.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/config/SseProperties.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/org/dromara/common/sse/listener/SseTopicListener.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/core/SseEmitterManager.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/dto/SseMessageDto.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/config/SseProperties.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/controller/SseController.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/listener/SseTopicListener.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/utils/SseMessageUtils.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-sse/src/main/java/com/ygm/common/sse/config/SseAutoConfiguration.java

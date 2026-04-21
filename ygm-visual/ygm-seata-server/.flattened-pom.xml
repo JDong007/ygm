@@ -14,7 +14,7 @@
   ~  See the License for the specific language governing permissions and
   ~  limitations under the License.
   -->
-<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
@@ -52,24 +52,24 @@
         <scope>import</scope>
         <exclusions>
           <exclusion>
-            <groupId>org.apache.kafka</groupId>
             <artifactId>kafka-clients</artifactId>
+            <groupId>org.apache.kafka</groupId>
           </exclusion>
           <exclusion>
-            <groupId>org.apache.tomcat.embed</groupId>
             <artifactId>tomcat-embed-core</artifactId>
+            <groupId>org.apache.tomcat.embed</groupId>
           </exclusion>
           <exclusion>
-            <groupId>org.apache.tomcat.embed</groupId>
             <artifactId>tomcat-embed-websocket</artifactId>
-          </exclusion>
-          <exclusion>
             <groupId>org.apache.tomcat.embed</groupId>
-            <artifactId>tomcat-embed-el</artifactId>
           </exclusion>
           <exclusion>
-            <groupId>org.springframework</groupId>
+            <artifactId>tomcat-embed-el</artifactId>
+            <groupId>org.apache.tomcat.embed</groupId>
+          </exclusion>
+          <exclusion>
             <artifactId>spring-framework-bom</artifactId>
+            <groupId>org.springframework</groupId>
           </exclusion>
         </exclusions>
       </dependency>
@@ -127,8 +127,8 @@
       <version>${seata.version}</version>
       <exclusions>
         <exclusion>
-          <groupId>log4j</groupId>
           <artifactId>log4j</artifactId>
+          <groupId>log4j</groupId>
         </exclusion>
       </exclusions>
     </dependency>
@@ -212,8 +212,8 @@
       <artifactId>logback-kafka-appender</artifactId>
       <exclusions>
         <exclusion>
-          <groupId>org.apache.kafka</groupId>
           <artifactId>kafka-clients</artifactId>
+          <groupId>org.apache.kafka</groupId>
         </exclusion>
       </exclusions>
     </dependency>
@@ -227,8 +227,8 @@
       <artifactId>jraft-core</artifactId>
       <exclusions>
         <exclusion>
-          <groupId>com.alipay.sofa</groupId>
           <artifactId>bolt</artifactId>
+          <groupId>com.alipay.sofa</groupId>
         </exclusion>
       </exclusions>
     </dependency>

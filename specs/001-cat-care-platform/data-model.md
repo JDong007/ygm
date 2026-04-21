@@ -187,6 +187,21 @@
 | cancel_reason | varchar(200) | 取消原因 | |
 | created_at / updated_at / deleted_at | datetime | 时间戳与软删 | IDX |
 
+#### ygm_pay_record (支付流水表)
+
+支付服务预下单落库及渠道回调幂等；DDL 见 `script/sql/update/alter_ygm_pay_record.sql`（若与 `contracts/sql-schema.sql` 尚未合并，以增量脚本为准）。
+
+| 字段名 | 类型 | 描述 | 索引 |
+|---------|------|------|------|
+| id | bigint | 主键 | PK |
+| order_id / order_no | bigint, varchar | 关联订单 | IDX |
+| out_trade_no | varchar(128) | 商户侧支付单号（渠道 out_trade_no） | UK |
+| pay_channel | tinyint | 1微信 2支付宝 | |
+| amount | decimal(10,2) | 金额（元） | |
+| status | tinyint | 0待支付 1成功 2关闭 | |
+| third_trade_no | varchar(128) | 渠道交易号 | |
+| created_at / updated_at | datetime | 时间戳 | |
+
 #### ygm_order_record (订单服务记录表)
 
 | 字段名 | 类型 | 描述 | 索引 |

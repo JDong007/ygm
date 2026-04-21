@@ -1,6 +1,3 @@
-org.dromara.common.translation.config.TranslationConfig
-org.dromara.common.translation.core.impl.DeptNameTranslationImpl
-org.dromara.common.translation.core.impl.DictTypeTranslationImpl
-org.dromara.common.translation.core.impl.OssUrlTranslationImpl
-org.dromara.common.translation.core.impl.UserNameTranslationImpl
-org.dromara.common.translation.core.impl.NicknameTranslationImpl
+com.ygm.common.translation.config.TranslationConfig
+com.ygm.common.translation.core.impl.UserNameTranslationImpl
+com.ygm.common.translation.core.impl.NicknameTranslationImpl

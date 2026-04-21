@@ -2,13 +2,13 @@
   "groups": [
     {
       "name": "security.captcha",
-      "type": "org.dromara.auth.properties.CaptchaProperties",
-      "sourceType": "org.dromara.auth.properties.CaptchaProperties"
+      "type": "com.ygm.auth.properties.CaptchaProperties",
+      "sourceType": "com.ygm.auth.properties.CaptchaProperties"
     },
     {
       "name": "user.password",
-      "type": "org.dromara.auth.properties.UserPasswordProperties",
-      "sourceType": "org.dromara.auth.properties.UserPasswordProperties"
+      "type": "com.ygm.auth.properties.UserPasswordProperties",
+      "sourceType": "com.ygm.auth.properties.UserPasswordProperties"
     }
   ],
   "properties": [
@@ -16,37 +16,37 @@
       "name": "security.captcha.char-length",
       "type": "java.lang.Integer",
       "description": "字符验证码长度",
-      "sourceType": "org.dromara.auth.properties.CaptchaProperties"
+      "sourceType": "com.ygm.auth.properties.CaptchaProperties"
     },
     {
       "name": "security.captcha.enabled",
       "type": "java.lang.Boolean",
       "description": "验证码开关",
-      "sourceType": "org.dromara.auth.properties.CaptchaProperties"
+      "sourceType": "com.ygm.auth.properties.CaptchaProperties"
     },
     {
       "name": "security.captcha.number-length",
       "type": "java.lang.Integer",
       "description": "数字验证码位数",
-      "sourceType": "org.dromara.auth.properties.CaptchaProperties"
+      "sourceType": "com.ygm.auth.properties.CaptchaProperties"
     },
     {
       "name": "security.captcha.type",
       "type": "java.lang.String",
       "description": "验证码类型",
-      "sourceType": "org.dromara.auth.properties.CaptchaProperties"
+      "sourceType": "com.ygm.auth.properties.CaptchaProperties"
     },
     {
       "name": "user.password.lock-time",
       "type": "java.lang.Integer",
       "description": "密码锁定时间（默认10分钟）",
-      "sourceType": "org.dromara.auth.properties.UserPasswordProperties"
+      "sourceType": "com.ygm.auth.properties.UserPasswordProperties"
     },
     {
       "name": "user.password.max-retry-count",
       "type": "java.lang.Integer",
       "description": "密码最大错误次数",
-      "sourceType": "org.dromara.auth.properties.UserPasswordProperties"
+      "sourceType": "com.ygm.auth.properties.UserPasswordProperties"
     }
   ],
   "hints": [],

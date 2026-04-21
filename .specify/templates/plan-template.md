@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+以 `.specify/memory/constitution.md` 为准，默认至少核对：
+
+- **Spec-first**：本特性有可追溯的 `spec.md`（及本 plan）时，设计不偏离已写明的范围与假设。
+- **C 端**：若特性含 `ygm-frontend` 交付，Technical Context / 结构 **MUST** 体现 uni-app 多端与网关契约；不得假设「前端不在范围内」。
+- **契约**：对外 HTTP 形状 **MUST** 与 OpenAPI 或仓库契约文件一致；未决项在 `research.md` 收口，不得长期留在 plan 的 NEEDS CLARIFICATION。
+- **质量与安全**：前端合并前 `vue-tsc`；无提交密钥；鉴权与加密约定与 `contracts/client-http-contract.md` 或等价文档一致。
+
+若 constitution 未初始化，沿用上述默认门禁直至宪法文件补齐。
 
 ## Project Structure
 

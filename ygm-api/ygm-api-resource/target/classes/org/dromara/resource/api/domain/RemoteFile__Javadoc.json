@@ -1,1 +1,0 @@
-{"doc":" 文件信息\n\n @author ygm\n","fields":[{"name":"ossId","doc":" oss主键\n"},{"name":"name","doc":" 文件名称\n"},{"name":"url","doc":" 文件地址\n"},{"name":"originalName","doc":" 原名\n"},{"name":"fileSuffix","doc":" 文件后缀名\n"},{"name":"ext1","doc":" 扩展字段\n"}],"enumConstants":[],"methods":[],"constructors":[]}

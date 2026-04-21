@@ -1,4 +1,4 @@
-org/dromara/common/elasticsearch/config/ActuatorEnvironmentPostProcessor__Javadoc.json
-org/dromara/common/elasticsearch/config/EasyEsConfiguration__Javadoc.json
-org/dromara/common/elasticsearch/config/ActuatorEnvironmentPostProcessor.class
-org/dromara/common/elasticsearch/config/EasyEsConfiguration.class
+com/ygm/common/elasticsearch/config/EasyEsConfiguration__Javadoc.json
+com/ygm/common/elasticsearch/config/ActuatorEnvironmentPostProcessor.class
+com/ygm/common/elasticsearch/config/EasyEsConfiguration.class
+com/ygm/common/elasticsearch/config/ActuatorEnvironmentPostProcessor__Javadoc.json

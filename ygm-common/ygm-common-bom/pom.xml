@@ -54,13 +54,6 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 通用service实现模块 -->
-            <dependency>
-                <groupId>com.ygm</groupId>
-                <artifactId>ygm-common-service-impl</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
             <!-- excel -->
             <dependency>
                 <groupId>com.ygm</groupId>
@@ -208,13 +201,6 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 租户模块 -->
-            <dependency>
-                <groupId>com.ygm</groupId>
-                <artifactId>ygm-common-tenant</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
             <!-- websocket模块 -->
             <dependency>
                 <groupId>com.ygm</groupId>
@@ -247,6 +233,20 @@
             <dependency>
                 <groupId>com.ygm</groupId>
                 <artifactId>ygm-common-sse</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- Spring AI Alibaba 封装（DashScope） -->
+            <dependency>
+                <groupId>com.ygm</groupId>
+                <artifactId>ygm-common-ai</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- 支付宝 / 微信支付 SDK 封装 -->
+            <dependency>
+                <groupId>com.ygm</groupId>
+                <artifactId>ygm-common-pay</artifactId>
                 <version>${revision}</version>
             </dependency>
 

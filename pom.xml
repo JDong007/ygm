@@ -56,6 +56,11 @@
         <warm-flow.version>1.8.4</warm-flow.version>
         <!-- mq配置 -->
         <rocketmq.version>2.3.4</rocketmq.version>
+        <!-- Spring AI Alibaba（DashScope / 百炼），与 Spring Boot 3.5.x 对齐 -->
+        <spring-ai-alibaba.version>1.1.2.2</spring-ai-alibaba.version>
+        <!-- 第三方支付官方 SDK -->
+        <alipay-sdk.version>4.40.272.ALL</alipay-sdk.version>
+        <wechatpay-java.version>0.2.17</wechatpay-java.version>
 
         <!-- 插件版本 -->
         <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
@@ -63,6 +68,8 @@
         <flatten-maven-plugin.version>1.3.0</flatten-maven-plugin.version>
         <!-- 打包默认跳过测试 -->
         <skipTests>true</skipTests>
+        <ruoyi.version>2.6.0</ruoyi.version>
+        <spring-ai-alibaba.version>1.1.2.2</spring-ai-alibaba.version>
     </properties>
 
     <profiles>
@@ -124,6 +131,15 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring AI Alibaba（通义千问 / 万相等 DashScope 能力） -->
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-bom</artifactId>
+                <version>${spring-ai-alibaba.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -403,6 +419,29 @@
                 <version>${warm-flow.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-api-resource</artifactId>
+                <version>${ruoyi.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alipay.sdk</groupId>
+                <artifactId>alipay-sdk-java</artifactId>
+                <version>${alipay-sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.wechatpay-apiv3</groupId>
+                <artifactId>wechatpay-java</artifactId>
+                <version>${wechatpay-java.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.cloud.ai</groupId>
+                <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
+                <version>${spring-ai-alibaba.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -414,7 +453,6 @@
         <module>ygm-modules</module>
         <module>ygm-api</module>
         <module>ygm-common</module>
-        <module>ygm-example</module>
     </modules>
     <packaging>pom</packaging>
 

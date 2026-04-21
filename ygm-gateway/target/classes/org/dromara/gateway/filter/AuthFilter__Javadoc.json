@@ -1,1 +1,0 @@
-{"doc":" [Sa-Token 权限认证] 拦截器\n\n @author Lion Li\n","fields":[],"enumConstants":[],"methods":[{"name":"getSaReactorFilter","paramTypes":["org.dromara.gateway.config.properties.IgnoreWhiteProperties"],"doc":" 注册 Sa-Token 全局过滤器\n"},{"name":"actuatorFilter","paramTypes":[],"doc":" 对 actuator 健康检查接口 做账号密码鉴权\n"}],"constructors":[]}

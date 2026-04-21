@@ -3,24 +3,22 @@ package com.ygm.user.controller;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
-import org.dromara.common.idempotent.annotation.RepeatSubmit;
-import org.dromara.common.log.annotation.Log;
-import org.dromara.common.web.core.BaseController;
-import org.dromara.common.mybatis.core.page.PageQuery;
-import org.dromara.common.core.domain.R;
-import org.dromara.common.core.validate.AddGroup;
-import org.dromara.common.core.validate.EditGroup;
-import org.dromara.common.log.enums.BusinessType;
-import org.dromara.common.excel.utils.ExcelUtil;
+import com.ygm.common.idempotent.annotation.RepeatSubmit;
+import com.ygm.common.log.annotation.Log;
+import com.ygm.common.web.core.BaseController;
+import com.ygm.common.mybatis.core.page.PageQuery;
+import com.ygm.common.core.domain.R;
+import com.ygm.common.core.validate.AddGroup;
+import com.ygm.common.core.validate.EditGroup;
+import com.ygm.common.log.enums.BusinessType;
 import com.ygm.user.domain.vo.UserVo;
 import com.ygm.user.domain.bo.UserBo;
 import com.ygm.user.service.IUserService;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
+import com.ygm.common.mybatis.core.page.TableDataInfo;
 
 /**
  * 用户基础信息
@@ -32,7 +30,6 @@ import org.dromara.common.mybatis.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/users")
 public class UserController extends BaseController {
 
     private final IUserService usersService;

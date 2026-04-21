@@ -1,4 +1,4 @@
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/org/dromara/modules/monitor/controller/PrometheusController.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/org/dromara/modules/monitor/YgmMonitorApplication.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/org/dromara/modules/monitor/notifier/CustomNotifier.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/org/dromara/modules/monitor/config/WebSecurityConfigurer.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/com/ygm/modules/monitor/notifier/CustomNotifier.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/com/ygm/modules/monitor/controller/PrometheusController.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/com/ygm/modules/monitor/YgmMonitorApplication.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-visual/ygm-monitor/src/main/java/com/ygm/modules/monitor/config/WebSecurityConfigurer.java

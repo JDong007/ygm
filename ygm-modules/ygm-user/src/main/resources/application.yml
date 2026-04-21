@@ -1,17 +1,12 @@
 # Tomcat
 server:
-  port: 9208
-
-# 门锁密码等敏感字段 AES；生产用 Nacos / 环境变量 YGM_SENSITIVE_AES_KEY，勿提交真实密钥
-ygm:
-  sensitive:
-    aes-key: ${YGM_SENSITIVE_AES_KEY:}
+  port: 9204
 
 # Spring
 spring:
   application:
     # 应用名称
-    name: ygm-users-service
+    name: ygm-user
   profiles:
     # 环境配置
     active: @profiles.active@

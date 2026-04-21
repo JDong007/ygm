@@ -1,6 +1,7 @@
 package com.ygm.social;
 
 import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
@@ -9,6 +10,7 @@ import org.springframework.boot.context.metrics.buffering.BufferingApplicationSt
  * 约个喵 · 喵友圈服务（端口 9214，注册名 ygm-social）
  */
 @EnableDubbo
+@MapperScan("com.ygm.social.mapper")
 @SpringBootApplication
 public class YgmSocialApplication {
 

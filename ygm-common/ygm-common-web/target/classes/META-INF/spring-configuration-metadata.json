@@ -2,8 +2,8 @@
   "groups": [
     {
       "name": "xss",
-      "type": "org.dromara.common.web.config.properties.XssProperties",
-      "sourceType": "org.dromara.common.web.config.properties.XssProperties"
+      "type": "com.ygm.common.web.config.properties.XssProperties",
+      "sourceType": "com.ygm.common.web.config.properties.XssProperties"
     }
   ],
   "properties": [
@@ -11,13 +11,13 @@
       "name": "xss.enabled",
       "type": "java.lang.Boolean",
       "description": "Xss开关",
-      "sourceType": "org.dromara.common.web.config.properties.XssProperties"
+      "sourceType": "com.ygm.common.web.config.properties.XssProperties"
     },
     {
       "name": "xss.exclude-urls",
       "type": "java.util.List<java.lang.String>",
       "description": "排除路径",
-      "sourceType": "org.dromara.common.web.config.properties.XssProperties"
+      "sourceType": "com.ygm.common.web.config.properties.XssProperties"
     }
   ],
   "hints": [],

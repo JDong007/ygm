@@ -1,0 +1,47 @@
+/**
+ * 布局工具类：只使用 themes.scss 中的 CSS 变量（在 App.vue 已引入 themes）。
+ */
+
+.ygm-page-root,
+.page-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--ygm-space-block);
+  padding-bottom: calc(var(--ygm-space-block) + env(safe-area-inset-bottom));
+  background-color: var(--ygm-bg-page);
+  color: var(--ygm-text-primary);
+  font-size: var(--ygm-font-body);
+  line-height: var(--ygm-line-body);
+}
+
+.ygm-section {
+  margin-bottom: var(--ygm-space-section);
+}
+
+.ygm-section-title {
+  display: block;
+  font-size: var(--ygm-font-title);
+  font-weight: 600;
+  color: var(--ygm-text-primary);
+  line-height: var(--ygm-line-tight);
+  margin-bottom: var(--ygm-space-block);
+}
+
+.ygm-card {
+  padding: var(--ygm-space-block);
+  border-radius: var(--ygm-radius-card);
+  background-color: var(--ygm-bg-card);
+  border: 1rpx solid var(--ygm-border);
+  box-shadow: 0 8rpx 24rpx var(--ygm-shadow);
+}
+
+.ygm-text-muted {
+  color: var(--ygm-text-muted);
+  font-size: var(--ygm-font-caption);
+  line-height: var(--ygm-line-body);
+}
+
+.ygm-text-secondary {
+  color: var(--ygm-text-secondary);
+  font-size: var(--ygm-font-body);
+}

@@ -179,7 +179,8 @@ sa-token:
   # token名称 (同时也是cookie名称)
   token-name: Authorization
   # 开启内网服务调用鉴权(不允许越过gateway访问内网服务 保障服务安全)
-  check-same-token: true
+  # 注意: Dubbo服务间调用需要关闭此检查，否则会导致SameTokenInvalidException
+  check-same-token: false
   # 是否允许同一账号并发登录 (为true时允许一起登录, 为false时新登录挤掉旧登录)
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个token (为true时所有登录共用一个token, 为false时每次登录新建一个token)
@@ -223,14 +224,12 @@ mybatis-encryptor:
 api-decrypt:
   # 是否开启全局接口加密
   enabled: true
-  # AES 加密头标识
+  # AES 加密头标识（与前端 ApiCrypto.headerFlag 一致）
   headerFlag: encrypt-key
-  # 响应加密公钥 非对称算法的公私钥 如：SM2，RSA 使用者请自行更换
-  # 对应前端解密私钥 MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAmc3CuPiGL/LcIIm7zryCEIbl1SPzBkr75E2VMtxegyZ1lYRD+7TZGAPkvIsBcaMs6Nsy0L78n2qh+lIZMpLH8wIDAQABAkEAk82Mhz0tlv6IVCyIcw/s3f0E+WLmtPFyR9/WtV3Y5aaejUkU60JpX4m5xNR2VaqOLTZAYjW8Wy0aXr3zYIhhQQIhAMfqR9oFdYw1J9SsNc+CrhugAvKTi0+BF6VoL6psWhvbAiEAxPPNTmrkmrXwdm/pQQu3UOQmc2vCZ5tiKpW10CgJi8kCIFGkL6utxw93Ncj4exE/gPLvKcT+1Emnoox+O9kRXss5AiAMtYLJDaLEzPrAWcZeeSgSIzbL+ecokmFKSDDcRske6QIgSMkHedwND1olF8vlKsJUGK3BcdtM8w4Xq7BpSBwsloE=
-  publicKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJnNwrj4hi/y3CCJu868ghCG5dUj8wZK++RNlTLcXoMmdZWEQ/u02RgD5LyLAXGjLOjbMtC+/J9qofpSGTKSx/MCAwEAAQ==
-  # 请求解密私钥 非对称算法的公私钥 如：SM2，RSA 使用者请自行更换
-  # 对应前端加密公钥 MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAKoR8mX0rGKLqzcWmOzbfj64K8ZIgOdHnzkXSOVOZbFu/TJhZ7rFAN+eaGkl3C4buccQd/EjEsj9ir7ijT7h96MCAwEAAQ==
-  privateKey: MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAqhHyZfSsYourNxaY7Nt+PrgrxkiA50efORdI5U5lsW79MmFnusUA355oaSXcLhu5xxB38SMSyP2KvuKNPuH3owIDAQABAkAfoiLyL+Z4lf4Myxk6xUDgLaWGximj20CUf+5BKKnlrK+Ed8gAkM0HqoTt2UZwA5E2MzS4EI2gjfQhz5X28uqxAiEA3wNFxfrCZlSZHb0gn2zDpWowcSxQAgiCstxGUoOqlW8CIQDDOerGKH5OmCJ4Z21v+F25WaHYPxCFMvwxpcw99EcvDQIgIdhDTIqD2jfYjPTY8Jj3EDGPbH2HHuffvflECt3Ek60CIQCFRlCkHpi7hthhYhovyloRYsM+IS9h/0BzlEAuO0ktMQIgSPT3aFAgJYwKpqRYKlLDVcflZFCKY7u3UP8iWi1Qw0Y=
+  # 响应：用「前端公钥」RSA 加密 AES 密钥；前端用「前端私钥」解密
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCNlHPTYML2P7OH6HU3ysc25in/5U0WSj0WavGy46Z3zXDJxVg2zUGqzGaScG+yEFTaMq8EobBiE7TdzXwphAw3Fk2h+6q9hycjMeqNyxoCqaHevpyx9cONAUpVdQ1klzbP3KSwR6kqLaUxUqbitsAAWiTKMkt+KogXpJe+SwBrZwIDAQAB
+  # 请求：前端用「后端公钥」加密 AES 密钥；此处为「后端私钥」解密请求头
+  privateKey: MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBALMbnEK5S/PTpcQbbH1RNtZ1ptIpLsNJIbEzMIP1HUObm9YS++iMlcHLcGAGweIRxBrkgsTHOTrNBerB6x4VppiZZzEMTkYpNcKKLMEFhNI8Cc1DH33vmJhDk8UjWATPfnUk0U0Us0X5zUvHHJO2dhKuwFd5j2Th9xylm0qGP4ovAgMBAAECgYA6yyBzQrIs+tfaVQo65NL0eTBmooAoOLRnn58YYfjWPZldH2QzxRpPwEFGNFGmrSBLl6FZiPA/XhfIJRnSCVdjCV/+sUQZi/D4Voi7QjA1Tg+JQzmoiwzE+t/LudoqsCpxVlxCPCD+5dMVPvB83PvIjOKNEYPnta/uXvEq0XqBuQJBAOXwdHkYRyBEbYZA+KyEByEnsr6I3oYBJ8YRSIZDTvDkM78z5oSE+MdxNw4DK3zaR4NHB/9H+WO/zBjBNp3LiA0CQQDHaFAzXFPhQDNVOz1rLi9nsr0Va+rKBg82u4Ppj+P6LDxpy+XcyfZXpFXo52H+71j4uFgarSwYiWYN+11DMnArAkEAtRfms4SSZ/BcjhLXhw9Iii040mT7VHDOgWkVRGD4aDJiKuFWWOJdCL66zHdkpaVIEzU7MCvgV1Y0CP8K48XrdQJAFXmkeYON/Qo+/QTePnbA4DgdqPrwVEWGyewz7qlycfTlpLcy0C5n+1RVdDnHEf+Q42hnBKh1wUa62PKjPqNl9QJBAJAKPg95ahDCGNhNpR3TmAb9hs8sYjQ8w8Ms8zY74i1C1IC3LT/Y1asQswXVDE7qCDTp2xdLK8yISEHJzc6jDts=
 
 # 防止XSS攻击
 xss:

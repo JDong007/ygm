@@ -1,8 +1,8 @@
-org/dromara/common/satoken/config/SaTokenConfiguration__Javadoc.json
-org/dromara/common/satoken/core/dao/PlusSaTokenDao.class
-org/dromara/common/satoken/utils/LoginHelper.class
-org/dromara/common/satoken/config/SaTokenConfiguration.class
-org/dromara/common/satoken/handler/SaTokenExceptionHandler__Javadoc.json
-org/dromara/common/satoken/core/dao/PlusSaTokenDao__Javadoc.json
-org/dromara/common/satoken/utils/LoginHelper__Javadoc.json
-org/dromara/common/satoken/handler/SaTokenExceptionHandler.class
+com/ygm/common/satoken/core/dao/PlusSaTokenDao.class
+com/ygm/common/satoken/handler/SaTokenExceptionHandler__Javadoc.json
+com/ygm/common/satoken/utils/LoginHelper__Javadoc.json
+com/ygm/common/satoken/utils/LoginHelper.class
+com/ygm/common/satoken/config/SaTokenConfiguration.class
+com/ygm/common/satoken/config/SaTokenConfiguration__Javadoc.json
+com/ygm/common/satoken/core/dao/PlusSaTokenDao__Javadoc.json
+com/ygm/common/satoken/handler/SaTokenExceptionHandler.class

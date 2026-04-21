@@ -1,1 +1,0 @@
-{"doc":" 请求日志泛型\n\n @author Lion Li\n","fields":[],"enumConstants":[{"name":"INFO","doc":" info 基础信息\n"},{"name":"PARAM","doc":" param 参数信息\n"},{"name":"FULL","doc":" full 全部\n"}],"methods":[],"constructors":[]}

@@ -1,8 +1,8 @@
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/entity/UploadResult.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/core/OssClient.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/enums/AccessPolicyType.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/exception/OssException.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/constant/OssConstant.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/core/WriteOutSubscriber.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/properties/OssProperties.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/org/dromara/common/oss/factory/OssFactory.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/entity/UploadResult.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/enums/AccessPolicyType.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/core/OssClient.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/core/WriteOutSubscriber.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/properties/OssProperties.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/constant/OssConstant.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/exception/OssException.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-oss/src/main/java/com/ygm/common/oss/factory/OssFactory.java

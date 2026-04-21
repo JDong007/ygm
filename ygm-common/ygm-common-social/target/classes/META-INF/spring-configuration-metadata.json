@@ -2,16 +2,16 @@
   "groups": [
     {
       "name": "justauth",
-      "type": "org.dromara.common.social.config.properties.SocialProperties",
-      "sourceType": "org.dromara.common.social.config.properties.SocialProperties"
+      "type": "com.ygm.common.social.config.properties.SocialProperties",
+      "sourceType": "com.ygm.common.social.config.properties.SocialProperties"
     }
   ],
   "properties": [
     {
       "name": "justauth.type",
-      "type": "java.util.Map<java.lang.String,org.dromara.common.social.config.properties.SocialLoginConfigProperties>",
+      "type": "java.util.Map<java.lang.String,com.ygm.common.social.config.properties.SocialLoginConfigProperties>",
       "description": "授权类型",
-      "sourceType": "org.dromara.common.social.config.properties.SocialProperties"
+      "sourceType": "com.ygm.common.social.config.properties.SocialProperties"
     }
   ],
   "hints": [],

@@ -1,6 +1,6 @@
-org/dromara/common/sms/handler/SmsExceptionHandler__Javadoc.json
-org/dromara/common/sms/handler/SmsExceptionHandler.class
-org/dromara/common/sms/core/dao/PlusSmsDao__Javadoc.json
-org/dromara/common/sms/config/SmsAutoConfiguration__Javadoc.json
-org/dromara/common/sms/config/SmsAutoConfiguration.class
-org/dromara/common/sms/core/dao/PlusSmsDao.class
+com/ygm/common/sms/core/dao/PlusSmsDao__Javadoc.json
+com/ygm/common/sms/handler/SmsExceptionHandler__Javadoc.json
+com/ygm/common/sms/config/SmsAutoConfiguration.class
+com/ygm/common/sms/handler/SmsExceptionHandler.class
+com/ygm/common/sms/config/SmsAutoConfiguration__Javadoc.json
+com/ygm/common/sms/core/dao/PlusSmsDao.class

@@ -1,5 +1,10 @@
 # Nacos: Data ID = ygm-ai.yml（约个喵 · AI 服务）
 
+ygm:
+  ai:
+    # 喵星云：消费待处理服务录像的调度间隔（毫秒）
+    order-video-process-delay-ms: 30000
+
 spring:
   datasource:
     dynamic:
@@ -11,9 +16,16 @@ spring:
           url: ${datasource.cat-care.url}
           username: ${datasource.cat-care.username}
           password: ${datasource.cat-care.password}
-
-ygm:
+  # Spring AI Alibaba · DashScope（百炼 API Key；多模态/文生图见 chat.options、image.options）
   ai:
-    vision-http-enabled: false
-    vision-api-url: ${YGM_AI_VISION_API_URL:}
-    report-card-base-url: ${YGM_AI_REPORT_CARD_BASE:https://cdn.example.invalid/ygm-ai/report/}
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: qwen3.6-plus
+      image:
+        options:
+          model: wanx-v1
+          n: 1
+          style: "<auto>"
+          size: "1024*1024"

@@ -21,10 +21,7 @@
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-log</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-service-impl</artifactId>
-        </dependency>
+
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-doc</artifactId>
@@ -45,10 +42,7 @@
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-seata</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-        </dependency>
+
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-security</artifactId>
@@ -59,6 +53,7 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-cat-care-contract-tools</artifactId>
@@ -67,21 +62,4 @@
         </dependency>
     </dependencies>
 
-    <build>
-        <finalName>${project.artifactId}</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>${spring-boot.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 </project>

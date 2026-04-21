@@ -1,0 +1,99 @@
+/**
+ * 三主题：奶白、奶黄、暗黑。页面根节点挂 .theme-xxx + 铺满屏容器即可继承 CSS 变量。
+ * H5 下 ThemeUtil 会同步 html[data-theme]，便于扩展全局样式。
+ */
+
+page {
+  background-color: transparent;
+}
+
+/* ---------- 奶白色 ---------- */
+.theme-cream-white {
+  --ygm-bg-page: #faf9f6;
+  --ygm-bg-card: #ffffff;
+  --ygm-bg-elevated: #ffffff;
+  --ygm-text-primary: #1c1917;
+  --ygm-text-secondary: #57534e;
+  /* 辅助色对比度略高于背景上的「浅灰」，避免看不清 */
+  --ygm-text-muted: #6b645c;
+  /** 别名：与正文色一致，供局部样式使用 */
+  --ygm-text: var(--ygm-text-primary);
+  --ygm-font-base: var(--ygm-font-body);
+  --ygm-font-sm: var(--ygm-font-caption);
+  --ygm-border: #e7e5e4;
+  --ygm-primary: #d97757;
+  --ygm-primary-contrast: #fffaf5;
+  --ygm-shadow: rgba(28, 25, 23, 0.06);
+  --ygm-font-title: 34rpx;
+  --ygm-font-body: 30rpx;
+  --ygm-font-caption: 26rpx;
+  --ygm-line-tight: 1.35;
+  --ygm-line-body: 1.5;
+  --ygm-radius-card: 16rpx;
+  --ygm-radius-control: 12rpx;
+  --ygm-space-section: 32rpx;
+  --ygm-space-block: 24rpx;
+}
+
+/* ---------- 奶黄色 ---------- */
+.theme-cream-yellow {
+  --ygm-bg-page: #fff8e6;
+  --ygm-bg-card: #fffdf5;
+  --ygm-bg-elevated: #fffef0;
+  --ygm-text-primary: #3d3424;
+  --ygm-text-secondary: #5c4f38;
+  --ygm-text-muted: #6a5d42;
+  --ygm-text: var(--ygm-text-primary);
+  --ygm-font-base: var(--ygm-font-body);
+  --ygm-font-sm: var(--ygm-font-caption);
+  --ygm-border: #f0e0c4;
+  --ygm-primary: #c97a2e;
+  --ygm-primary-contrast: #fffaf0;
+  --ygm-shadow: rgba(61, 52, 36, 0.08);
+  --ygm-font-title: 34rpx;
+  --ygm-font-body: 30rpx;
+  --ygm-font-caption: 26rpx;
+  --ygm-line-tight: 1.35;
+  --ygm-line-body: 1.5;
+  --ygm-radius-card: 16rpx;
+  --ygm-radius-control: 12rpx;
+  --ygm-space-section: 32rpx;
+  --ygm-space-block: 24rpx;
+}
+
+/* ---------- 暗黑 ---------- */
+.theme-dark {
+  --ygm-bg-page: #121212;
+  --ygm-bg-card: #1c1c1e;
+  --ygm-bg-elevated: #2c2c2e;
+  --ygm-text-primary: #f4f4f5;
+  --ygm-text-secondary: #d4d4d8;
+  --ygm-text-muted: #b4b4bc;
+  --ygm-text: var(--ygm-text-primary);
+  --ygm-font-base: var(--ygm-font-body);
+  --ygm-font-sm: var(--ygm-font-caption);
+  --ygm-border: #3f3f46;
+  --ygm-primary: #e8a55f;
+  --ygm-primary-contrast: #1c1917;
+  --ygm-shadow: rgba(0, 0, 0, 0.45);
+  --ygm-font-title: 34rpx;
+  --ygm-font-body: 30rpx;
+  --ygm-font-caption: 26rpx;
+  --ygm-line-tight: 1.35;
+  --ygm-line-body: 1.5;
+  --ygm-radius-card: 16rpx;
+  --ygm-radius-control: 12rpx;
+  --ygm-space-section: 32rpx;
+  --ygm-space-block: 24rpx;
+}
+
+/* H5：与 ThemeUtil 写入的 data-theme 对齐 */
+html[data-theme='cream-white'] page {
+  background-color: transparent;
+}
+html[data-theme='cream-yellow'] page {
+  background-color: transparent;
+}
+html[data-theme='dark'] page {
+  background-color: transparent;
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ygm.mjs.mapper.CleanerQueryMapper">
+
+    <select id="selectAvailableCleaners" resultType="com.ygm.mjs.api.vo.CleanerBriefVo">
+        SELECT DISTINCT p.id,
+                        p.mjs_no  AS mjsNo,
+                        p.rating,
+                        p.level,
+                        u.nickname,
+                        u.avatar
+        FROM ygm_cleaner_profile p
+        LEFT JOIN ygm_user u ON u.id = p.user_id
+        <where>
+            p.apply_status = 3
+            AND p.status = 1
+            AND p.deleted_at IS NULL
+            <if test="city != null and city != ''">
+                AND EXISTS (SELECT 1
+                            FROM ygm_cleaner_area a
+                            WHERE a.cleaner_id = p.id
+                              AND a.city = #{city})
+            </if>
+        </where>
+    </select>
+
+    <select id="selectRecommendedCleaners" resultType="com.ygm.mjs.api.vo.CleanerBriefVo">
+        SELECT DISTINCT p.id,
+                        p.mjs_no  AS mjsNo,
+                        p.rating,
+                        p.level,
+                        u.nickname,
+                        u.avatar
+        FROM ygm_cleaner_profile p
+        LEFT JOIN ygm_user u ON u.id = p.user_id
+        <where>
+            p.apply_status = 3
+            AND p.status = 1
+            AND p.deleted_at IS NULL
+            <if test="city != null and city != ''">
+                AND EXISTS (SELECT 1
+                            FROM ygm_cleaner_area a
+                            WHERE a.cleaner_id = p.id
+                              AND a.city = #{city})
+            </if>
+        </where>
+        ORDER BY p.rating DESC, p.level DESC, p.id DESC
+        <if test="limit != null and limit &gt; 0">
+            LIMIT #{limit}
+        </if>
+    </select>
+
+    <select id="selectCleanerUserIdByProfileId" resultType="java.lang.Long">
+        SELECT user_id
+        FROM ygm_cleaner_profile
+        WHERE id = #{profileId}
+          AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <select id="isCleanerAcceptingOrders" resultType="java.lang.Integer">
+        SELECT 1
+        FROM ygm_cleaner_profile p
+        WHERE p.id = #{profileId}
+          AND p.apply_status = 3
+          AND p.status = 1
+          AND p.deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <select id="selectCleanerList" resultType="com.ygm.mjs.api.vo.CleanerBriefVo">
+        SELECT DISTINCT p.id,
+                        p.mjs_no  AS mjsNo,
+                        p.rating,
+                        p.level,
+                        u.nickname,
+                        u.avatar
+        FROM ygm_cleaner_profile p
+        LEFT JOIN ygm_user u ON u.id = p.user_id
+        <where>
+            p.apply_status = 3
+            AND p.status = 1
+            AND p.deleted_at IS NULL
+            <if test="city != null and city != ''">
+                AND EXISTS (SELECT 1
+                            FROM ygm_cleaner_area a
+                            WHERE a.cleaner_id = p.id
+                              AND a.city = #{city})
+            </if>
+        </where>
+        ORDER BY p.rating DESC, p.level DESC, p.id DESC
+        <if test="limit != null and limit &gt; 0">
+            LIMIT #{limit}
+        </if>
+        <if test="offset != null and offset &gt;= 0">
+            OFFSET #{offset}
+        </if>
+    </select>
+
+    <select id="selectCleanerDetail" resultType="com.ygm.mjs.api.vo.CleanerDetailVo">
+        SELECT p.id,
+               p.user_id            AS userId,
+               p.mjs_no             AS mjsNo,
+               u.nickname           AS nickname,
+               u.avatar             AS avatar,
+               p.rating             AS rating,
+               p.level              AS level,
+               p.level_name         AS levelName,
+               p.total_orders       AS totalOrders,
+               p.completed_orders   AS completedOrders,
+               p.deposit_status     AS depositStatus,
+               p.insurance_status   AS insuranceStatus,
+               p.apply_status       AS applyStatus,
+               p.status             AS status,
+               p.service_years      AS serviceYears,
+               p.cat_types          AS catTypes,
+               p.intro              AS intro
+        FROM ygm_cleaner_profile p
+        LEFT JOIN ygm_user u ON u.id = p.user_id
+        WHERE p.id = #{profileId}
+          AND p.deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+</mapper>
+

@@ -1,2 +1,2 @@
-org.dromara.common.encrypt.config.EncryptorAutoConfiguration
-org.dromara.common.encrypt.config.ApiDecryptAutoConfiguration
+com.ygm.common.encrypt.config.EncryptorAutoConfiguration
+com.ygm.common.encrypt.config.ApiDecryptAutoConfiguration

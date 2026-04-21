@@ -1,4 +1,4 @@
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/org/dromara/common/satoken/utils/LoginHelper.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/org/dromara/common/satoken/core/dao/PlusSaTokenDao.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/org/dromara/common/satoken/config/SaTokenConfiguration.java
-/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/org/dromara/common/satoken/handler/SaTokenExceptionHandler.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/com/ygm/common/satoken/config/SaTokenConfiguration.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/com/ygm/common/satoken/handler/SaTokenExceptionHandler.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/com/ygm/common/satoken/utils/LoginHelper.java
+/Users/huangjingdong/Desktop/oneself/study/ygm/code/ygm/ygm-common/ygm-common-satoken/src/main/java/com/ygm/common/satoken/core/dao/PlusSaTokenDao.java

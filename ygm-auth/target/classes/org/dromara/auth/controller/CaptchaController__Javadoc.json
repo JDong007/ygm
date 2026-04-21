@@ -1,1 +1,0 @@
-{"doc":" 验证码操作处理\n\n @author Lion Li\n","fields":[],"enumConstants":[],"methods":[{"name":"getCode","paramTypes":[],"doc":" 生成验证码\n"},{"name":"getCodeImpl","paramTypes":[],"doc":" 生成验证码\n 独立方法避免验证码关闭之后仍然走限流\n"}],"constructors":[]}

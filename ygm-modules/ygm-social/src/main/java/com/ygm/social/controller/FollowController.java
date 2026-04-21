@@ -1,0 +1,42 @@
+package com.ygm.social.controller;
+
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import com.ygm.social.domain.dto.FollowRequest;
+import com.ygm.social.service.IFollowService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import com.ygm.common.core.domain.R;
+import com.ygm.common.satoken.utils.LoginHelper;
+import com.ygm.common.web.core.BaseController;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * 关注与取关。
+ */
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/follows")
+public class FollowController extends BaseController {
+
+    private final IFollowService followService;
+
+    /**
+     * 关注（幂等）。
+     */
+    @SaCheckLogin
+    @PostMapping
+    public R<Void> follow(@Valid @RequestBody FollowRequest req) {
+        followService.follow(LoginHelper.getUserId(), req.getFollowType(), req.getTargetId());
+        return R.ok();
+    }
+
+    /**
+     * 取关。
+     */
+    @SaCheckLogin
+    @DeleteMapping
+    public R<Void> unfollow(@Valid @RequestBody FollowRequest req) {
+        followService.unfollow(LoginHelper.getUserId(), req.getFollowType(), req.getTargetId());
+        return R.ok();
+    }
+}

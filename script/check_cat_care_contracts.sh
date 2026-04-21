@@ -7,6 +7,8 @@ SPEC_OPENAPI="$ROOT/specs/001-cat-care-platform/contracts/openapi-app-cat-care.y
 RUNTIME_OPENAPI="$ROOT/ygm-modules/ygm-cat-care-contract-tools/src/main/resources/contracts/openapi-app-cat-care.yaml"
 SPEC_SQL="$ROOT/specs/001-cat-care-platform/contracts/sql-schema.sql"
 APPLIED_SQL="$ROOT/script/sql/update/update_cat_care_ygm_core.sql"
+SPEC_OPENAPI_FOLLOW="$ROOT/specs/003-follow-on-capabilities/contracts/openapi-app-follow-on.yaml"
+RUNTIME_OPENAPI_FOLLOW="$ROOT/ygm-modules/ygm-cat-care-contract-tools/src/main/resources/contracts/openapi-app-follow-on.yaml"
 
 fail=0
 
@@ -24,6 +26,14 @@ if ! diff -q "$SPEC_SQL" "$APPLIED_SQL" >/dev/null 2>&1; then
   fail=1
 else
   echo "OK: sql-schema.sql（specs 与 update_cat_care_ygm_core.sql）"
+fi
+
+if ! diff -q "$SPEC_OPENAPI_FOLLOW" "$RUNTIME_OPENAPI_FOLLOW" >/dev/null 2>&1; then
+  echo "ERROR: 003 follow-on OpenAPI 与 contract-tools 不一致（应 cp specs -> ygm-cat-care-contract-tools）:" >&2
+  diff -u "$SPEC_OPENAPI_FOLLOW" "$RUNTIME_OPENAPI_FOLLOW" | head -80 >&2 || true
+  fail=1
+else
+  echo "OK: openapi-app-follow-on.yaml（specs 与 contract-tools）"
 fi
 
 exit "$fail"

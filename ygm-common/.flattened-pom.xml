@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
@@ -16,7 +16,6 @@
     <module>ygm-common-bom</module>
     <module>ygm-common-alibaba-bom</module>
     <module>ygm-common-log</module>
-    <module>ygm-common-service-impl</module>
     <module>ygm-common-excel</module>
     <module>ygm-common-core</module>
     <module>ygm-common-redis</module>
@@ -42,11 +41,12 @@
     <module>ygm-common-sensitive</module>
     <module>ygm-common-json</module>
     <module>ygm-common-encrypt</module>
-    <module>ygm-common-tenant</module>
     <module>ygm-common-websocket</module>
     <module>ygm-common-social</module>
     <module>ygm-common-nacos</module>
     <module>ygm-common-bus</module>
     <module>ygm-common-sse</module>
+    <module>ygm-common-ai</module>
+    <module>ygm-common-pay</module>
   </modules>
 </project>

@@ -52,13 +52,14 @@ mysql -u root -p ygm_cat_care < script/sql/update/update_cat_care_ygm_core.sql
 | 1 | `script/sql/update/update_cat_care_ygm_core.sql` | 由 `specs/001-cat-care-platform/contracts/sql-schema.sql` 同步；含 `CREATE DATABASE` / `USE` 与全部 `ygm_*` 表（含喵友圈五张表） |
 | 2（可选） | `script/sql/update/update_cat_care_social.sql` | 占位脚本；若已执行第 1 步则社交表已存在，无需再执行 |
 | 3（可选） | `script/sql/update/update_cat_care_ai_score.sql` | 占位脚本；`ygm_ai_score` 已在 core 脚本中 |
+| 4（增量） | `script/sql/update/alter_ygm_pay_record.sql` | 支付流水表 `ygm_pay_record`；新建库执行 core 后若尚无该表则补跑 |
 
 ### 3. 配置 Nacos
 
 1. 启动 Nacos 服务 (端口 8848)
 2. 登录 Nacos 控制台: http://localhost:8848/nacos
 3. 导入配置文件: 将 `script/config/nacos/`（主模板）或仓库根 `config/nacos/` 下的 YAML 导入到对应 namespace；**务必**在 `datasource.yml` 中维护 `datasource.cat-care`（约个喵库 `ygm_cat_care`）连接串
-4. 网关路由：`ygm-mjs`、`ygm-order`、`ygm-social`、`ygm-ai` 已加入 `script/config/nacos/ruoyi-gateway.yml`、`ygm-gateway-mvc.yml` 与 `ygm-gateway.yml`（`/mjs/**`、`/order/**`、`/social/**`、`/ai/**`）；**用户扩展**经 `lb://ygm-users-service`：`/cat-profiles/**`、`/user-addresses/**`（无 Strip），以及 **`/api/v1/user/**`**（`StripPrefix=3` → 与上同路径）。另提供 **`/api/v1/mjs/**`、`/api/v1/order/**`、`/api/v1/social/**`、`/api/v1/ai/**`**（`StripPrefix=3`）。更新 Nacos 后需发布网关配置
+4. 网关路由：`ygm-mjs`、`ygm-order`、`ygm-pay`、`ygm-social`、`ygm-ai` 已加入 `script/config/nacos/-gateway.yml`、`ygm-gateway-mvc.yml` 与 `ygm-gateway.yml`（`/mjs/**`、`/order/**`、`/pay/**`、`/social/**`、`/ai/**`）；**用户扩展**经 `lb://ygm-users-service`：`/cat-profiles/**`、`/user-addresses/**`（无 Strip），以及 **`/api/v1/user/**`**（`StripPrefix=3` → 与上同路径）。另提供 **`/api/v1/mjs/**`、`/api/v1/order/**`、`/api/v1/pay/**`、`/api/v1/social/**`、`/api/v1/ai/**`**（`StripPrefix=3`）。**支付异步通知**白名单：`/pay/notify/**`、`/api/v1/pay/notify/**`（无登录态）。更新 Nacos 后需发布网关配置
 
 #### 必需配置文件
 
@@ -67,6 +68,7 @@ mysql -u root -p ygm_cat_care < script/sql/update/update_cat_care_ygm_core.sql
 | `ygm-users-service.yml` | 用户服务配置（与 `spring.application.name` 一致；含 `ygm.sensitive` 门锁 AES） |
 | `ygm-mjs.yml` | 喵洁士服务配置 |
 | `ygm-order.yml` | 订单服务配置 |
+| `ygm-pay.yml` | 支付服务配置（`ygm.pay.*` 商户参数、异步通知公网 URL；微信需 `ygm.pay.wechat.enabled=true`） |
 | `ygm-social.yml` | 社交服务配置 |
 | `ygm-ai.yml` | AI 服务配置 |
 | `ygm-mall.yml` | 商城服务配置 |
@@ -125,45 +127,35 @@ cd ygm-gateway
 mvn spring-boot:run
 # 网关端口: 8080
 
-# 2. 启动用户服务
+# 2. 启动用户服务（注册名以 Nacos 为准，常见为 ygm-users-service）
 cd ../ygm-modules/ygm-user
 mvn spring-boot:run
-# 端口: 9208（见 ygm-user application.yml）
+# 端口: 9204（见各模块 application.yml）
 
 # 3. 启动喵洁士服务 (ygm-mjs)
 cd ../ygm-mjs
 mvn spring-boot:run
-# 端口: 9212
+# 端口: 9202
 
 # 4. 启动订单服务 (ygm-order)
 cd ../ygm-order
 mvn spring-boot:run
-# 端口: 9213
+# 端口: 9205
 
-# 5. 启动喵友圈服务 (ygm-social)
+# 5. 启动支付服务 (ygm-pay，订单 Dubbo 调预下单、回调写订单须有本实例)
+cd ../ygm-pay
+mvn spring-boot:run
+# 端口: 9210；网关 /pay/** → StripPrefix 后为 /notify/alipay、/notify/wechat
+
+# 6. 启动喵友圈服务 (ygm-social)
 cd ../ygm-social
 mvn spring-boot:run
-# 端口: 9214；网关前缀 /social/** → StripPrefix 后为 /moments、/likes 等
+# 端口: 9203；网关前缀 /social/** → StripPrefix 后为 /moments、/likes 等
 
-# 6. 启动 AI 服务 (ygm-ai)
+# 7. 启动 AI 服务 (ygm-ai)
 cd ../ygm-ai
 mvn spring-boot:run
-# 端口: 9215；网关前缀 /ai/** → StripPrefix 后为 /cat-score/...
-
-# 7. 启动商城服务 (新增)
-cd ../ygm-mall
-mvn spring-boot:run
-# 端口: 9206
-
-# 8. 启动公益服务 (新增)
-cd ../ygm-welfare
-mvn spring-boot:run
-# 端口: 9207
-
-# 9. 启动领养服务 (新增)
-cd ../ygm-adoption
-mvn spring-boot:run
-# 端口: 9208
+# 端口: 9200；网关前缀 /ai/** → StripPrefix 后为 /cat-score/...
 ```
 
 ### 7. 验证服务启动
@@ -173,6 +165,7 @@ mvn spring-boot:run
 curl "http://localhost:8848/nacos/v1/ns/instanceList?serviceName=ygm-users-service"
 curl "http://localhost:8848/nacos/v1/ns/instanceList?serviceName=ygm-mjs"
 curl "http://localhost:8848/nacos/v1/ns/instanceList?serviceName=ygm-order"
+curl "http://localhost:8848/nacos/v1/ns/instanceList?serviceName=ygm-pay"
 
 # 通过网关访问（前缀以实际网关 global-prefix 为准，如 /prod-api）
 # curl http://localhost:8080/prod-api/auth/...

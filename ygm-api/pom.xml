@@ -10,9 +10,10 @@
 
     <modules>
         <module>ygm-api-bom</module>
-        <module>ygm-api-system</module>
-        <module>ygm-api-resource</module>
         <module>ygm-api-user</module>
+        <module>ygm-api-mjs</module>
+        <module>ygm-api-pay</module>
+        <module>ygm-api-mall</module>
     </modules>
 
     <artifactId>ygm-api</artifactId>

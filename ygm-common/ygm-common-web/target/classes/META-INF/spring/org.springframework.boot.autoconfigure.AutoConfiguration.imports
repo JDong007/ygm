@@ -1,4 +1,4 @@
-org.dromara.common.web.config.FilterConfig
-org.dromara.common.web.config.I18nConfig
-org.dromara.common.web.config.UndertowConfig
-org.dromara.common.web.config.ResourcesConfig
+com.ygm.common.web.config.FilterConfig
+com.ygm.common.web.config.I18nConfig
+com.ygm.common.web.config.UndertowConfig
+com.ygm.common.web.config.ResourcesConfig

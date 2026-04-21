@@ -4,8 +4,8 @@ import com.ygm.user.domain.User;
 import com.ygm.user.domain.vo.UserVo;
 import com.ygm.user.domain.bo.UserBo;
 import com.ygm.user.domain.dto.LoginDto;
-import org.dromara.common.mybatis.core.page.TableDataInfo;
-import org.dromara.common.mybatis.core.page.PageQuery;
+import com.ygm.common.mybatis.core.page.TableDataInfo;
+import com.ygm.common.mybatis.core.page.PageQuery;
 
 import java.util.Collection;
 import java.util.List;
@@ -92,11 +92,23 @@ public interface IUserService {
     UserVo queryByPhone(String phone);
 
 
-    Boolean registerUser(UserBo userBo, String tenantId);
+    Boolean registerUser(UserBo userBo);
 
     String selectUserNameById(Long userId);
 
     String selectNicknameById(Long userId);
 
     User selectUserByOpenid(String openid);
+
+    UserVo selectUserById(Long userId);
+
+    boolean checkPhoneUnique(UserBo user);
+
+    boolean checkEmailUnique(UserBo user);
+
+    Integer updateUserProfile(UserBo user);
+
+    Integer resetUserPwd(Long userId, String password);
+
+    Boolean updateUserAvatar(Long userId, Long ossId);
 }

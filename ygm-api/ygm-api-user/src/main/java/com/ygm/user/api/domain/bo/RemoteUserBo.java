@@ -1,12 +1,16 @@
 package com.ygm.user.api.domain.bo;
 
 
-import cn.idev.excel.annotation.ExcelProperty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.ygm.common.core.validate.AddGroup;
+import com.ygm.common.core.validate.EditGroup;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 
 /**
@@ -21,94 +25,68 @@ public class RemoteUserBo implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 用户ID
-     */
-    private Long userId;
+    private Long id;
 
     /**
-     * 微信openid
+     * 用户编号
      */
-    private String openid;
+    private String userNo;
 
     /**
-     * 微信unionid
+     * 用户名
      */
-    private String unionid;
+    private String username;
+
+    /** 密码（BCrypt），新增时必填 */
+    private String password;
 
     /**
      * 手机号
      */
     private String phone;
 
-    private String username;
-
-    /**
-     * 真实姓名
-     */
-    private String realName;
-
-    /**
-     * 身份证号（加密存储）
-     */
-    private String idCard;
-
-    /**
-     * 身份证正面照
-     */
-    private String idCardFrontUrl;
-
-    /**
-     * 身份证反面照
-     */
-    private String idCardBackUrl;
-
-    /**
-     * 头像
-     */
-    private String avatarUrl;
-
     /**
      * 昵称
      */
     private String nickname;
 
-    private String password;
+
+    /** 微信 openid */
+    private String openId;
+
+    /** 微信 unionid */
+    private String unionId;
 
     /**
-     * 角色：user-铲屎官，mjs-喵洁士，all-两者皆是
+     * 头像
      */
-    private String role;
+    private String avatar;
 
-    /**
-     * 状态：0-待认证，1-正常，2-冻结，3-注销
-     */
-    private Long status;
+    private Integer gender;
 
-    /**
-     * 客户端
-     */
-    private String clientKey;
+    private LocalDate birthday;
 
-    /**
-     * 设备类型
-     */
-    private String deviceType;
+    private String email;
 
-    /**
-     *
-     */
-    private Date createdAt;
+    /** user / mjs / all */
+    @NotBlank(message = "用户类型不能为空", groups = { AddGroup.class, EditGroup.class })
+    private String userType;
 
-    /**
-     *
-     */
-    private Date updatedAt;
+    /** 0禁用 1正常 2黑名单 */
+    @NotNull(message = "状态不能为空", groups = { AddGroup.class, EditGroup.class })
+    private Integer status;
 
-    /**
-     * 租户id
-     */
-    private String tenantId;
+    private String emergencyContactName;
+
+    private String emergencyContactPhone;
+
+    private Integer pointBalance;
+
+    private Date lastLoginTime;
+
+    private String lastLoginIp;
+
+    private Date deletedAt;
 
 
 }

@@ -274,14 +274,12 @@
 [Nginx 负载均衡]
     ↓
 [Spring Cloud Gateway:8080]
-    ├─→ ygm-user (9201)
+    ├─→ 用户扩展 (ygm-users-service 等，端口见各模块 application.yml)
     ├─→ ygm-mjs (9202)
-    ├─→ ygm-order (9203)
-    ├─→ ygm-social (9204)
-    ├─→ ygm-ai (9205)
-    ├─→ ygm-mall (9206)
-    ├─→ ygm-welfare (9207)
-    └─→ ygm-adoption (9208)
+    ├─→ ygm-order (9205)
+    ├─→ ygm-pay (9210)  ← 微信/支付宝预下单与异步通知
+    ├─→ ygm-social (9203)
+    └─→ ygm-ai (9200)
     ↓
 [Redis Cluster]
     ↓
@@ -292,15 +290,28 @@
 [OSS 文件存储]
 ```
 
+端口以仓库内 `ygm-modules/*/application.yml` 为准；勿与 `ygm-resource` 等服务复用同一端口。
+
 ### 部署环境变量（第三方 AI，勿提交密钥）
 
 | 变量 | 用途 | 配置位置示例 |
 |------|------|----------------|
-| `YGM_AI_VISION_API_URL` | 视觉评分 HTTP 基址；与 `ygm-ai.yml` 中 `ygm.ai.vision-api-url` 对应 | Nacos / 容器环境 |
-| `YGM_AI_REPORT_CARD_BASE` | 报告卡片 URL 前缀；与 `ygm.ai.report-card-base-url` 对应 | Nacos / 容器环境 |
-| （供应商自定） | 如 `YGM_AI_VISION_API_KEY` 等鉴权头；代码中通过占位符读取，**不入库、不进 Git** | 密钥管理 / CI Secret |
+| `DASHSCOPE_API_KEY` | 阿里云 DashScope API Key；写入 **`spring.ai.dashscope.api-key`**（Spring AI Alibaba），Starter 提供 `ChatModel` / `ImageModel` 后自动走多模态评分与文生图报告 | 密钥管理 / 容器环境 |
+| （可选）模型与文生图参数 | 在 Nacos `ygm-ai.yml` 中配置 **`spring.ai.dashscope.chat.options.model`**、**`spring.ai.dashscope.image.options.*`**（`model` / `n` / `style` / `size` 等），与 Spring AI 文档一致 | Nacos |
+| （供应商自定） | 其它鉴权或代理相关变量通过占位符读取，**不入库、不进 Git** | 密钥管理 / CI Secret |
 
-本地联调可不配：默认 `ygm.ai.vision-http-enabled=false`，使用图片 URL 哈希生成演示分。
+未配置有效 DashScope 密钥或 Starter 未创建 `ChatModel` 时，评分接口使用 URL 哈希演示分；报告图在无 `ImageModel` 或文生图失败时回退占位链接。接入百炼时需配置 `spring.ai.dashscope.api-key`，且猫咪图片 `photoUrl` 须公网可访问。
+
+### 部署与配置（微信支付 / 支付宝，勿提交私钥）
+
+| 配置项 | 用途 | 配置位置 |
+|--------|------|-----------|
+| `ygm.pay.alipayNotifyUrl` / `ygm.pay.wechatNotifyUrl` | 异步通知 URL，须公网经网关可达 | Nacos `ygm-pay.yml` |
+| `ygm.pay.alipay.*` | `appId`、`privateKey`、`alipayPublicKey`（RSA2） | Nacos `ygm-pay.yml` |
+| `ygm.pay.wechat.enabled` | `true` 时注册微信 SDK 配置并拉取平台证书 | Nacos `ygm-pay.yml` |
+| `ygm.pay.wechat.*` | `mchId`、`mchSerialNo`、`apiV3Key`、`appId`、`privateKeyPath` 或 `privateKeyPem` | Nacos `ygm-pay.yml` |
+
+订单预下单：`POST /order/{id}/pay/prepay`（Dubbo → `ygm-pay`）；回调：`/pay/notify/alipay`、`/pay/notify/wechat`（验签后 Dubbo 回写 `ygm_order`）。表 `ygm_pay_record` 见 `script/sql/update/alter_ygm_pay_record.sql`。
 
 ## 调研结论
 

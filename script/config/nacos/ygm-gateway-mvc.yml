@@ -17,8 +17,15 @@ security:
       - /warm-flow-ui/**
 
 spring:
+  codec:
+    max-in-memory-size: 20MB
   cloud:
     gateway:
+      # MVC 网关使用独立 http客户端配置（与 WebFlux 版 spring.cloud.gateway.httpclient 不同）
+      mvc:
+        http-client:
+          connect-timeout: 15s
+          read-timeout: 120s
       # 打印请求日志(自定义)
       requestLog: true
       server:
@@ -33,6 +40,12 @@ spring:
               uri: lb://ygm-auth
               predicates:
                 - Path=/auth/**
+              filters:
+                - StripPrefix=1
+            - id: ygm-user-app
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/user/**
               filters:
                 - StripPrefix=1
             # 代码生成

@@ -1,4 +1,4 @@
-org/dromara/common/job/config/SnailJobConfig__Javadoc.json
 META-INF/spring-configuration-metadata.json
-org/dromara/common/job/config/SnailJobConfig.class
-org/dromara/common/job/config/properties/SnailJobServerProperties.class
+com/ygm/common/job/config/SnailJobConfig__Javadoc.json
+com/ygm/common/job/config/SnailJobConfig.class
+com/ygm/common/job/config/properties/SnailJobServerProperties.class

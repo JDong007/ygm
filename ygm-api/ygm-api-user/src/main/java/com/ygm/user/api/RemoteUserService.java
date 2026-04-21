@@ -1,10 +1,10 @@
 package com.ygm.user.api;
 
-import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.exception.user.UserException;
 import com.ygm.user.api.domain.bo.RemoteUserBo;
 import com.ygm.user.api.model.LoginUser;
 import com.ygm.user.api.model.XcxLoginUser;
+import com.ygm.common.core.exception.ServiceException;
+import com.ygm.common.core.exception.user.UserException;
 
 /**
  * 用户服务
@@ -17,37 +17,33 @@ public interface RemoteUserService {
      * 通过用户名查询用户信息
      *
      * @param username 用户名
-     * @param tenantId 租户id
      * @return 结果
      */
-    LoginUser getUserInfo(String username, String tenantId) throws UserException;
+    LoginUser getUserInfo(String username) throws UserException;
 
     /**
      * 通过用户id查询用户信息
      *
      * @param userId   用户id
-     * @param tenantId 租户id
      * @return 结果
      */
-    LoginUser getUserInfo(Long userId, String tenantId) throws UserException;
+    LoginUser getUserInfo(Long userId) throws UserException;
 
     /**
      * 通过手机号查询用户信息
      *
      * @param phone 手机号
-     * @param tenantId    租户id
      * @return 结果
      */
-    LoginUser getUserInfoByPhone(String phone, String tenantId) throws UserException;
+    LoginUser getUserInfoByPhone(String phone) throws UserException;
 
     /**
      * 通过邮箱查询用户信息
      *
      * @param email    邮箱
-     * @param tenantId 租户id
      * @return 结果
      */
-    LoginUser getUserInfoByEmail(String email, String tenantId) throws UserException;
+    LoginUser getUserInfoByEmail(String email) throws UserException;
 
     /**
      * 通过openid查询用户信息

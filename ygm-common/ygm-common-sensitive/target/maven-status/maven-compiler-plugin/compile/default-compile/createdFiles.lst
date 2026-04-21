@@ -1,7 +1,7 @@
-org/dromara/common/sensitive/handler/SensitiveHandler__Javadoc.json
-org/dromara/common/sensitive/core/SensitiveService.class
-org/dromara/common/sensitive/core/SensitiveStrategy.class
-org/dromara/common/sensitive/annotation/Sensitive.class
-org/dromara/common/sensitive/handler/SensitiveHandler.class
-org/dromara/common/sensitive/core/SensitiveService__Javadoc.json
-org/dromara/common/sensitive/core/SensitiveStrategy__Javadoc.json
+com/ygm/common/sensitive/core/SensitiveService.class
+com/ygm/common/sensitive/annotation/Sensitive.class
+com/ygm/common/sensitive/handler/SensitiveHandler.class
+com/ygm/common/sensitive/core/SensitiveService__Javadoc.json
+com/ygm/common/sensitive/core/SensitiveStrategy.class
+com/ygm/common/sensitive/handler/SensitiveHandler__Javadoc.json
+com/ygm/common/sensitive/core/SensitiveStrategy__Javadoc.json

@@ -20,6 +20,11 @@
 
         <dependency>
             <groupId>com.ygm</groupId>
+            <artifactId>ygm-api-user</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.ygm</groupId>
             <artifactId>ygm-common-nacos</artifactId>
         </dependency>
 
@@ -27,11 +32,6 @@
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-log</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-service-impl</artifactId>
         </dependency>
 
         <dependency>
@@ -66,11 +66,6 @@
 
         <dependency>
             <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
             <artifactId>ygm-common-security</artifactId>
         </dependency>
 
@@ -87,17 +82,6 @@
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-encrypt</artifactId>
-        </dependency>
-
-        <!-- ygm Api System -->
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-api-user</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-api-resource</artifactId>
         </dependency>
 
         <dependency>

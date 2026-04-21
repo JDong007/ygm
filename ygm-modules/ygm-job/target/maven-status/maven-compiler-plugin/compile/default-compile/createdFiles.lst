@@ -1,6 +1,8 @@
 org/dromara/job/snailjob/TestMapJobAnnotation__Javadoc.json
+org/dromara/job/snailjob/MallGroupBuyExpireJob__Javadoc.json
 org/dromara/job/snailjob/TestMapJobAnnotation.class
 org/dromara/job/snailjob/TestMapReduceAnnotation1__Javadoc.json
+org/dromara/job/snailjob/MallGroupBuyExpireJob.class
 org/dromara/job/YgmJobApplication__Javadoc.json
 org/dromara/job/snailjob/TestMapReduceAnnotation1.class
 org/dromara/job/snailjob/TestStaticShardingJob__Javadoc.json

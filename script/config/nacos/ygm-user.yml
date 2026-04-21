@@ -1,0 +1,19 @@
+# Nacos: Data ID = ygm-user.yml（与 spring.application.name 一致）
+# 依赖 datasource.yml 中的 cat-care 连接串占位符
+
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cat-care.url}
+          username: ${datasource.cat-care.username}
+          password: ${datasource.cat-care.password}
+
+# 门锁密码等 AES；生产用环境变量，勿在配置中心写死密钥
+ygm:
+  sensitive:
+    aes-key: ${YGM_SENSITIVE_AES_KEY:}

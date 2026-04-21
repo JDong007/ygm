@@ -15,11 +15,22 @@ security:
       - /*/error
       - /csrf
       - /warm-flow-ui/**
+      - /pay/notify/**
+      - /api/v1/pay/notify/**
+      - /mall/products
+      - /mall/products/**
 
 spring:
+  # 大 multipart 经网关转发时提高缓冲上限；过小可能导致异常或连接异常
+  codec:
+    max-in-memory-size: 20MB
   cloud:
     # 网关配置
     gateway:
+      httpclient:
+        connect-timeout: 15s
+        # AI 上传评分链路较慢，避免下游未返回前网关先断开
+        response-timeout: 120s
       # 打印请求日志(自定义)
       requestLog: true
       server:
@@ -34,6 +45,13 @@ spring:
               uri: lb://ygm-auth
               predicates:
                 - Path=/auth/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · App 用户前缀（/user/cat/profiles 等 StripPrefix=1 后为 /cat/profiles）
+            - id: ygm-user-app
+              uri: lb://ygm-users-service
+              predicates:
+                - Path=/user/**
               filters:
                 - StripPrefix=1
             # 代码生成
@@ -97,11 +115,31 @@ spring:
                 - Path=/order/**
               filters:
                 - StripPrefix=1
+            - id: ygm-pay
+              uri: lb://ygm-pay
+              predicates:
+                - Path=/pay/**
+              filters:
+                - StripPrefix=1
             # 约个喵 · 喵友圈服务
             - id: ygm-social
               uri: lb://ygm-social
               predicates:
                 - Path=/social/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 003 增量：寻猫 / 投喂点 / TNR（StripPrefix=1 后由各 Controller 承接）
+            - id: ygm-social-followon
+              uri: lb://ygm-social
+              predicates:
+                - Path=/lost-cats/**,/feeding-points/**,/tnr/**
+              filters:
+                - StripPrefix=1
+            # 约个喵 · 商城（StripPrefix=1 后为 /products、/cart、/orders…）
+            - id: ygm-mall
+              uri: lb://ygm-mall
+              predicates:
+                - Path=/mall/**
               filters:
                 - StripPrefix=1
             # 约个喵 · AI 服务
@@ -127,6 +165,12 @@ spring:
               uri: lb://ygm-order
               predicates:
                 - Path=/api/v1/order/**
+              filters:
+                - StripPrefix=3
+            - id: ygm-pay-v1
+              uri: lb://ygm-pay
+              predicates:
+                - Path=/api/v1/pay/**
               filters:
                 - StripPrefix=3
             - id: ygm-social-v1

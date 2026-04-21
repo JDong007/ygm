@@ -2,46 +2,23 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <parent>
         <groupId>com.ygm</groupId>
         <artifactId>ygm-modules</artifactId>
         <version>${revision}</version>
     </parent>
+
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ygm-resource</artifactId>
-
-    <description>
-        ygm-resource资源服务
-    </description>
+    <description>约个喵 · 资源服务</description>
 
     <dependencies>
-
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-nacos</artifactId>
         </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-doc</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-dubbo</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-seata</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-web</artifactId>
-        </dependency>
-
         <dependency>
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-log</artifactId>
@@ -49,93 +26,25 @@
 
         <dependency>
             <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-idempotent</artifactId>
+            <artifactId>ygm-common-doc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.ygm</groupId>
+            <artifactId>ygm-common-web</artifactId>
         </dependency>
 
         <dependency>
             <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-oss</artifactId>
+            <artifactId>ygm-common-dubbo</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-ratelimiter</artifactId>
+            <artifactId>ygm-common-seata</artifactId>
         </dependency>
-
         <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-mail</artifactId>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-api-resource</artifactId>
         </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-sms</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-mybatis</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-security</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-translation</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-websocket</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-sse</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-service-impl</artifactId>
-        </dependency>
-
-        <!-- ygm Api System -->
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-api-system</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-api-resource</artifactId>
-        </dependency>
-
     </dependencies>
-
-    <build>
-        <finalName>${project.artifactId}</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>${spring-boot.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 
 </project>

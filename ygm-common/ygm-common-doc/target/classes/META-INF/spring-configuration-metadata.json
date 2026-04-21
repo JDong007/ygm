@@ -2,43 +2,43 @@
   "groups": [
     {
       "name": "springdoc",
-      "type": "org.dromara.common.doc.config.properties.SpringDocProperties",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties"
+      "type": "com.ygm.common.doc.config.properties.SpringDocProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties"
     },
     {
       "name": "springdoc.components",
       "type": "io.swagger.v3.oas.models.Components",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties",
       "sourceMethod": "getComponents()"
     },
     {
       "name": "springdoc.external-docs",
       "type": "io.swagger.v3.oas.models.ExternalDocumentation",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties",
       "sourceMethod": "getExternalDocs()"
     },
     {
       "name": "springdoc.info",
-      "type": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties",
+      "type": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties",
       "sourceMethod": "getInfo()"
     },
     {
       "name": "springdoc.info.contact",
       "type": "io.swagger.v3.oas.models.info.Contact",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties",
       "sourceMethod": "getContact()"
     },
     {
       "name": "springdoc.info.license",
       "type": "io.swagger.v3.oas.models.info.License",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties",
       "sourceMethod": "getLicense()"
     },
     {
       "name": "springdoc.paths",
       "type": "io.swagger.v3.oas.models.Paths",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties",
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties",
       "sourceMethod": "getPaths()"
     }
   ],
@@ -137,7 +137,7 @@
       "name": "springdoc.info.description",
       "type": "java.lang.String",
       "description": "描述",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties"
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties"
     },
     {
       "name": "springdoc.info.license.extensions",
@@ -163,13 +163,13 @@
       "name": "springdoc.info.title",
       "type": "java.lang.String",
       "description": "标题",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties"
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties"
     },
     {
       "name": "springdoc.info.version",
       "type": "java.lang.String",
       "description": "版本",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties$InfoProperties"
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties$InfoProperties"
     },
     {
       "name": "springdoc.paths.extensions",
@@ -180,7 +180,7 @@
       "name": "springdoc.tags",
       "type": "java.util.List<io.swagger.v3.oas.models.tags.Tag>",
       "description": "标签",
-      "sourceType": "org.dromara.common.doc.config.properties.SpringDocProperties"
+      "sourceType": "com.ygm.common.doc.config.properties.SpringDocProperties"
     }
   ],
   "hints": [],

@@ -10,13 +10,15 @@
 
     <modules>
         <module>ygm-job</module>
-        <module>ygm-resource</module>
         <module>ygm-user</module>
         <module>ygm-mjs</module>
         <module>ygm-order</module>
         <module>ygm-social</module>
         <module>ygm-ai</module>
         <module>ygm-cat-care-contract-tools</module>
+        <module>ygm-resource</module>
+        <module>ygm-pay</module>
+        <module>ygm-mall</module>
     </modules>
 
     <artifactId>ygm-modules</artifactId>

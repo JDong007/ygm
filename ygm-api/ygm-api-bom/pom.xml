@@ -20,14 +20,12 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- 系统接口 -->
+            <!-- 以下部分模块可能未纳入当前仓库裁剪，保留 BOM 版本占位以便依赖解析 -->
             <dependency>
                 <groupId>com.ygm</groupId>
                 <artifactId>ygm-api-system</artifactId>
                 <version>${revision}</version>
             </dependency>
-
-            <!-- 资源服务接口 -->
             <dependency>
                 <groupId>com.ygm</groupId>
                 <artifactId>ygm-api-resource</artifactId>
@@ -38,6 +36,26 @@
             <dependency>
                 <groupId>com.ygm</groupId>
                 <artifactId>ygm-api-user</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- 喵洁士接口 -->
+            <dependency>
+                <groupId>com.ygm</groupId>
+                <artifactId>ygm-api-mjs</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <!-- 支付 Dubbo 契约 -->
+            <dependency>
+                <groupId>com.ygm</groupId>
+                <artifactId>ygm-api-pay</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.ygm</groupId>
+                <artifactId>ygm-api-mall</artifactId>
                 <version>${revision}</version>
             </dependency>
 

@@ -1,1 +1,1 @@
-org.dromara.common.seata.config.SeataConfiguration
+com.ygm.common.seata.config.SeataConfiguration

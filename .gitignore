@@ -30,3 +30,8 @@ target/
 .DS_Store
 .env
 .env.*
+
+# ygm-frontend (uni-app / Vite)
+ygm-frontend/node_modules/
+ygm-frontend/dist/
+ygm-frontend/unpackage/

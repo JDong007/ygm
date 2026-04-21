@@ -1,0 +1,260 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+      "^Ygm(.*)": "@/components/Ygm$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/order/book",
+      "style": {
+        "navigationBarTitleText": "预约服务"
+      }
+    },
+    {
+      "path": "pages/order/list",
+      "style": {
+        "navigationBarTitleText": "订单记录"
+      }
+    },
+    {
+      "path": "pages/order/create",
+      "style": {
+        "navigationBarTitleText": "创建订单"
+      }
+    },
+    {
+      "path": "pages/order/detail",
+      "style": {
+        "navigationBarTitleText": "订单详情"
+      }
+    },
+    {
+      "path": "pages/order/review",
+      "style": {
+        "navigationBarTitleText": "订单评价"
+      }
+    },
+    {
+      "path": "pages/mall/index",
+      "style": {
+        "navigationBarTitleText": "猫咪商城"
+      }
+    },
+    {
+      "path": "pages/mall/detail",
+      "style": {
+        "navigationBarTitleText": "商品详情"
+      }
+    },
+    {
+      "path": "pages/mall/cart",
+      "style": {
+        "navigationBarTitleText": "购物车"
+      }
+    },
+    {
+      "path": "pages/mall/order-detail",
+      "style": {
+        "navigationBarTitleText": "商城订单"
+      }
+    },
+    {
+      "path": "pages/adoption/index",
+      "style": {
+        "navigationBarTitleText": "领养广场"
+      }
+    },
+    {
+      "path": "pages/lost-cat/index",
+      "style": {
+        "navigationBarTitleText": "寻猫启事"
+      }
+    },
+    {
+      "path": "pages/rescue-map/index",
+      "style": {
+        "navigationBarTitleText": "救助地图"
+      }
+    },
+    {
+      "path": "pages/social/feed",
+      "style": {
+        "navigationBarTitleText": "喵圈"
+      }
+    },
+    {
+      "path": "pages/social/create",
+      "style": {
+        "navigationBarTitleText": "发布动态"
+      }
+    },
+    {
+      "path": "pages/social/detail",
+      "style": {
+        "navigationBarTitleText": "动态详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/user/cat-list",
+      "style": {
+        "navigationBarTitleText": "我的猫咪"
+      }
+    },
+    {
+      "path": "pages/user/cat-create",
+      "style": {
+        "navigationBarTitleText": "添加猫咪"
+      }
+    },
+    {
+      "path": "pages/user/cat-detail",
+      "style": {
+        "navigationBarTitleText": "猫咪档案"
+      }
+    },
+    {
+      "path": "pages/user/cat-snapshots",
+      "style": {
+        "navigationBarTitleText": "档案快照"
+      }
+    },
+    {
+      "path": "pages/user/address-list",
+      "style": {
+        "navigationBarTitleText": "服务地址"
+      }
+    },
+    {
+      "path": "pages/user/address-create",
+      "style": {
+        "navigationBarTitleText": "新增地址"
+      }
+    },
+    {
+      "path": "pages/user/address-detail",
+      "style": {
+        "navigationBarTitleText": "地址详情"
+      }
+    },
+    {
+      "path": "pages/user/avatar-crop",
+      "style": {
+        "navigationBarTitleText": "裁剪头像"
+      }
+    },
+    {
+      "path": "pages/mjs/level-thresholds",
+      "style": {
+        "navigationBarTitleText": "等级规则"
+      }
+    },
+    {
+      "path": "pages/mjs/cleaner-list",
+      "style": {
+        "navigationBarTitleText": "猫洁士列表"
+      }
+    },
+    {
+      "path": "pages/mjs/cleaner-detail",
+      "style": {
+        "navigationBarTitleText": "猫洁士详情"
+      }
+    },
+    {
+      "path": "pages/mjs/become-cleaner",
+      "style": {
+        "navigationBarTitleText": "成为猫洁士"
+      }
+    },
+    {
+      "path": "pages/mjs/safety-level",
+      "style": {
+        "navigationBarTitleText": "安全等级"
+      }
+    },
+    {
+      "path": "pages/mjs/safety-upgrade",
+      "style": {
+        "navigationBarTitleText": "提升安全等级"
+      }
+    },
+    {
+      "path": "pages/ai/score",
+      "style": {
+        "navigationBarTitleText": "AI 猫咪评分"
+      }
+    },
+    {
+      "path": "pages/ai/assistant",
+      "style": {
+        "navigationBarTitleText": "猫咪助手"
+      }
+    },
+    {
+      "path": "pages/auth/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/auth/register",
+      "style": {
+        "navigationBarTitleText": "注册"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "约个喵",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#78716c",
+    "selectedColor": "#d97757",
+    "backgroundColor": "#faf9f6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home.png"
+      },
+      {
+        "pagePath": "pages/order/book",
+        "text": "预约",
+        "iconPath": "static/tab/order.png",
+        "selectedIconPath": "static/tab/order.png"
+      },
+      {
+        "pagePath": "pages/social/feed",
+        "text": "喵圈",
+        "iconPath": "static/tab/social.png",
+        "selectedIconPath": "static/tab/social.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "static/tab/mine.png",
+        "selectedIconPath": "static/tab/mine.png"
+      }
+    ]
+  }
+}

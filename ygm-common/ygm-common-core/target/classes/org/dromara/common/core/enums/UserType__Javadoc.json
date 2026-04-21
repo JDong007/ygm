@@ -1,1 +1,0 @@
-{"doc":" 用户类型\n\n @author Lion Li\n","fields":[{"name":"userType","doc":" 用户类型标识（用于 token、权限识别等）\n"}],"enumConstants":[{"name":"USER","doc":" 铲屎官\n"},{"name":"MJS","doc":" 喵洁士\n"}],"methods":[],"constructors":[]}

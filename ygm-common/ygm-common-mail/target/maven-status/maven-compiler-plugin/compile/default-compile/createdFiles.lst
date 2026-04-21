@@ -1,7 +1,7 @@
-org/dromara/common/mail/utils/MailUtils.class
-org/dromara/common/mail/utils/MailUtils__Javadoc.json
 META-INF/spring-configuration-metadata.json
-org/dromara/common/mail/config/MailConfiguration.class
-org/dromara/common/mail/config/MailConfiguration__Javadoc.json
-org/dromara/common/mail/config/properties/MailProperties.class
-org/dromara/common/mail/config/properties/MailProperties__Javadoc.json
+com/ygm/common/mail/config/properties/MailProperties__Javadoc.json
+com/ygm/common/mail/utils/MailUtils__Javadoc.json
+com/ygm/common/mail/config/MailConfiguration__Javadoc.json
+com/ygm/common/mail/config/MailConfiguration.class
+com/ygm/common/mail/utils/MailUtils.class
+com/ygm/common/mail/config/properties/MailProperties.class

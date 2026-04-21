@@ -1,1 +1,0 @@
-{"doc":" 文件信息\n\n @author ygm\n","fields":[{"name":"success","doc":" 是否成功\n"},{"name":"configId","doc":" 配置标识名 如未配置取对应渠道名例如 Alibaba\n"},{"name":"response","doc":" 厂商原返回体\n <p>\n 可自行转换为 SDK 对应的 SendSmsResponse\n"}],"enumConstants":[],"methods":[],"constructors":[]}

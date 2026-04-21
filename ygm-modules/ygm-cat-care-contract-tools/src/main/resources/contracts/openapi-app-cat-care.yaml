@@ -74,6 +74,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/RVoidOrList"
 
+  /orders/{id}/available-cleaners/{cleanerProfileId}:
+    get:
+      tags: [order]
+      summary: 待分配订单下某位喵洁士详情（预约选人间）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: cleanerProfileId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: 成功，data 为喵洁士详情
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RYgmCleanerDetail"
+
+  /orders/{id}/pay/prepay:
+    post:
+      tags: [order]
+      summary: 预下单（微信 JSAPI / 支付宝 App）
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderPayPrepayRequest"
+      responses:
+        "200":
+          description: 成功，data 为调起支付参数
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RPayPrepayResult"
+
   /orders/{id}/accept:
     post:
       tags: [order]
@@ -344,11 +394,63 @@ components:
           type: object
           nullable: true
 
+    RYgmCleanerDetail:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          nullable: true
+
+    OrderPayPrepayRequest:
+      type: object
+      required: [payWay]
+      properties:
+        payWay:
+          type: integer
+          description: 1 微信 JSAPI，2 支付宝 App
+        wxOpenid:
+          type: string
+          nullable: true
+          description: 微信必填
+
+    PayPrepayResult:
+      type: object
+      properties:
+        payWay:
+          type: integer
+        alipayOrderStr:
+          type: string
+          nullable: true
+        wechatPayParams:
+          type: object
+          additionalProperties:
+            type: string
+          nullable: true
+        outTradeNo:
+          type: string
+
+    RPayPrepayResult:
+      type: object
+      required: [code, msg]
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          $ref: "#/components/schemas/PayPrepayResult"
+          nullable: true
+
     YgmOrderCreateRequest:
       type: object
       required:
         - orderType
-        - addressId
+        - addressInfo
         - serviceStartTime
         - serviceEndTime
         - originalPrice
@@ -356,9 +458,9 @@ components:
       properties:
         orderType:
           type: integer
-        addressId:
-          type: integer
-          format: int64
+        addressInfo:
+          type: string
+          description: 服务地址快照 JSON（含 id、联系人、省市区、门牌等）
         catInfo:
           type: string
           nullable: true

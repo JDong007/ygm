@@ -1,2 +1,2 @@
-org.dromara.common.redis.config.RedisConfiguration
-org.dromara.common.redis.config.CacheConfiguration
+com.ygm.common.redis.config.RedisConfiguration
+com.ygm.common.redis.config.CacheConfiguration

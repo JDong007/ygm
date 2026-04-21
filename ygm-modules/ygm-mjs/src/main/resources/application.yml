@@ -1,16 +1,11 @@
 server:
-  port: 9212
+  port: 9202
 
 spring:
   application:
     name: ygm-mjs
   profiles:
     active: @profiles.active@
-
-mybatis-plus:
-  mapperPackage: org.dromara.**.mapper,com.ygm.**.mapper
-  typeAliasesPackage: org.dromara.**.domain,com.ygm.**.domain
-
 ---
 spring:
   cloud:

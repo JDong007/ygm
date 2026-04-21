@@ -72,15 +72,6 @@
             <groupId>com.ygm</groupId>
             <artifactId>ygm-common-seata</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-tenant</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.ygm</groupId>
-            <artifactId>ygm-common-service-impl</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>com.ygm</groupId>

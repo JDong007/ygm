@@ -1,8 +1,8 @@
-org/dromara/modules/monitor/config/WebSecurityConfigurer.class
-org/dromara/modules/monitor/notifier/CustomNotifier.class
-org/dromara/modules/monitor/config/WebSecurityConfigurer__Javadoc.json
-org/dromara/modules/monitor/YgmMonitorApplication__Javadoc.json
-org/dromara/modules/monitor/notifier/CustomNotifier__Javadoc.json
-org/dromara/modules/monitor/controller/PrometheusController__Javadoc.json
-org/dromara/modules/monitor/controller/PrometheusController.class
-org/dromara/modules/monitor/YgmMonitorApplication.class
+com/ygm/modules/monitor/notifier/CustomNotifier.class
+com/ygm/modules/monitor/controller/PrometheusController.class
+com/ygm/modules/monitor/config/WebSecurityConfigurer.class
+com/ygm/modules/monitor/YgmMonitorApplication__Javadoc.json
+com/ygm/modules/monitor/controller/PrometheusController__Javadoc.json
+com/ygm/modules/monitor/YgmMonitorApplication.class
+com/ygm/modules/monitor/config/WebSecurityConfigurer__Javadoc.json
+com/ygm/modules/monitor/notifier/CustomNotifier__Javadoc.json

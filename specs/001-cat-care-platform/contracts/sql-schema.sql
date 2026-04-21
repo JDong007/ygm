@@ -37,7 +37,7 @@ CREATE TABLE `ygm_user` (
   `gender`                   TINYINT NOT NULL DEFAULT 0 COMMENT '性别：0未知 1男 2女',
   `birthday`                 DATE DEFAULT NULL COMMENT '生日',
   `email`                    VARCHAR(128) DEFAULT NULL COMMENT '邮箱',
-  `user_type`                TINYINT NOT NULL DEFAULT 1 COMMENT '用户类型：1铲屎官 2喵洁士 3双重身份',
+  `user_type`                VARCHAR(8) NOT NULL DEFAULT 'user' COMMENT '用户类型：user-铲屎官 mjs-喵洁士 all-两者皆是',
   `status`                   TINYINT NOT NULL DEFAULT 1 COMMENT '状态：0禁用 1正常 2黑名单',
   `emergency_contact_name`   VARCHAR(32) DEFAULT NULL COMMENT '紧急联系人姓名',
   `emergency_contact_phone`  VARCHAR(20) DEFAULT NULL COMMENT '紧急联系人电话',
@@ -60,6 +60,14 @@ CREATE TABLE `ygm_user` (
   KEY `idx_user_status` (`status`, `created_at`),
   KEY `idx_user_type_ct` (`user_type`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户主表';
+
+-- ===================================================================
+-- 兼容迁移：将旧版 TINYINT user_type 改为字符串（若字段已是 VARCHAR 可忽略）
+-- 约定：1->user，2->mjs，3->all
+-- ===================================================================
+-- 注意：执行前请确认表名为 ygm_user（非 user）。若你实际表名不同，请自行调整。
+-- ALTER TABLE `ygm_user` MODIFY COLUMN `user_type` VARCHAR(8) NOT NULL DEFAULT 'user' COMMENT '用户类型：user-铲屎官 mjs-喵洁士 all-两者皆是';
+-- UPDATE `ygm_user` SET `user_type` = CASE `user_type` WHEN 1 THEN 'user' WHEN 2 THEN 'mjs' WHEN 3 THEN 'all' ELSE 'user' END;
 
 CREATE TABLE `ygm_user_auth` (
   `id`               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -119,6 +127,8 @@ CREATE TABLE `ygm_cleaner_profile` (
   `service_years`    TINYINT NOT NULL DEFAULT 0 COMMENT '养猫年限',
   `cat_types`        VARCHAR(64) DEFAULT NULL COMMENT '擅长类型，逗号分隔',
   `has_first_aid`    TINYINT NOT NULL DEFAULT 0 COMMENT '是否有急救证书',
+  `id_card_front_oss_id` BIGINT UNSIGNED DEFAULT NULL COMMENT '身份证正面资源 OSS 主键（sys_oss.oss_id）',
+  `id_card_back_oss_id`  BIGINT UNSIGNED DEFAULT NULL COMMENT '身份证反面资源 OSS 主键（sys_oss.oss_id）',
   `intro`            TEXT DEFAULT NULL COMMENT '个人简介',
   `level`            TINYINT NOT NULL DEFAULT 1 COMMENT '等级 Lv1-Lv6',
   `level_name`       VARCHAR(32) DEFAULT NULL COMMENT '等级名称',
@@ -130,7 +140,7 @@ CREATE TABLE `ygm_cleaner_profile` (
   `deposit_amount`   DECIMAL(10,2) NOT NULL DEFAULT 0.00 COMMENT '保证金金额',
   `deposit_status`   TINYINT NOT NULL DEFAULT 0 COMMENT '0未缴 1已缴',
   `insurance_status` TINYINT NOT NULL DEFAULT 0 COMMENT '0未购 1已购',
-  `apply_status`     TINYINT NOT NULL DEFAULT 0 COMMENT '0待审核 1培训中 2已通过 3拒绝',
+  `apply_status`     TINYINT NOT NULL DEFAULT 0 COMMENT '0未申请 1待审核 2培训中 3已通过 4拒绝',
   `status`           TINYINT NOT NULL DEFAULT 1 COMMENT '在线状态：0休息 1接单中',
   `created_at`       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -228,7 +238,8 @@ CREATE TABLE `ygm_order` (
   `order_type`            TINYINT NOT NULL COMMENT '1铲屎 2喂猫 3陪玩 4综合托管 5医疗陪护',
   `user_id`               BIGINT UNSIGNED NOT NULL COMMENT '铲屎官用户ID',
   `mjs_id`                BIGINT UNSIGNED DEFAULT NULL COMMENT '喵洁士ID',
-  `address_id`            BIGINT UNSIGNED NOT NULL COMMENT '服务地址ID',
+  `address_id`            BIGINT UNSIGNED DEFAULT NULL COMMENT '服务地址ID（可由 address_info.id 冗余）',
+  `address_info`          JSON DEFAULT NULL COMMENT '服务地址快照JSON',
   `cat_count`             TINYINT NOT NULL DEFAULT 1,
   `cat_info`              JSON DEFAULT NULL COMMENT '猫咪信息JSON',
   `service_start_time`    DATETIME NOT NULL,
@@ -324,6 +335,7 @@ CREATE TABLE `ygm_cat_profile` (
   `user_id`         BIGINT UNSIGNED NOT NULL,
   `cat_name`        VARCHAR(64) NOT NULL,
   `avatar`          VARCHAR(512) DEFAULT NULL,
+  `avatar_oss_id`   BIGINT UNSIGNED DEFAULT NULL COMMENT '头像资源 OSS 主键（sys_oss.oss_id）',
   `breed`           VARCHAR(64) DEFAULT NULL,
   `birthday`        DATE DEFAULT NULL,
   `gender`          TINYINT NOT NULL DEFAULT 0 COMMENT '0未知 1公 2母',
@@ -386,6 +398,8 @@ CREATE TABLE `ygm_moment` (
   `content`       TEXT DEFAULT NULL,
   `content_type`  TINYINT NOT NULL DEFAULT 1 COMMENT '1图文 2视频',
   `media_urls`    JSON DEFAULT NULL,
+  `media_oss_ids` JSON DEFAULT NULL COMMENT '资源服务 ossId 列表（JSON 数组）',
+  `cover_oss_id`  VARCHAR(64) DEFAULT NULL COMMENT '视频封面 ossId（首帧/系统缩略图）',
   `topic_id`      BIGINT UNSIGNED DEFAULT NULL,
   `cat_id`        BIGINT UNSIGNED DEFAULT NULL,
   `location`      VARCHAR(128) DEFAULT NULL,
@@ -447,6 +461,16 @@ CREATE TABLE `ygm_like` (
   UNIQUE KEY `uk_user_target` (`user_id`, `target_type`, `target_id`),
   KEY `idx_target` (`target_type`, `target_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='点赞表';
+
+CREATE TABLE `ygm_moment_collect` (
+  `id`         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id`    BIGINT UNSIGNED NOT NULL,
+  `moment_id`  BIGINT UNSIGNED NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_moment` (`user_id`, `moment_id`),
+  KEY `idx_moment_id` (`moment_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='动态收藏关系表';
 
 CREATE TABLE `ygm_follow` (
   `id`          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
